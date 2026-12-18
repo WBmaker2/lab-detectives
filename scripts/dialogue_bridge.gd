@@ -121,7 +121,7 @@ func _build() -> void:
 	_text_lbl.add_theme_constant_override("line_spacing", 6)
 	_text_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	text_col.add_child(_text_lbl)
-	_hint_lbl = UiKit.make_label("클릭 / Enter ▸ 계속", 14, UiKit.INK_SOFT, HORIZONTAL_ALIGNMENT_RIGHT)
+	_hint_lbl = UiKit.make_label("클릭 / Enter → 계속", 14, UiKit.INK_SOFT, HORIZONTAL_ALIGNMENT_RIGHT)
 	_hint_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	text_col.add_child(_hint_lbl)
 

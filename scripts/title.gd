@@ -22,8 +22,8 @@ var _db: CaseDB
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_build()
-	Audio.unlock()
 	Audio.play_music(Audio.TITLE_MUSIC, true, -10.0)
+	Feel.wire_buttons(self)
 	_refresh_progress()
 	_start_btn.grab_focus.call_deferred()
 	SettingsData.apply_text_scale.call_deferred()
@@ -32,14 +32,6 @@ func _build() -> void:
 	var bg := TitleBackdrop.new()
 	bg.name = "TitleBackdrop"
 	add_child(bg)
-	# 왼쪽 그라데이션 패널 (가독성)
-	var left_shade := ColorRect.new()
-	left_shade.color = Color(0.04, 0.05, 0.12, 0.34)
-	left_shade.position = Vector2(0, 0)
-	left_shade.size = Vector2(660, 720)
-	left_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(left_shade)
-
 	# 장르 칩
 	var chip := PanelContainer.new()
 	var chip_sb := StyleBoxFlat.new()
@@ -74,27 +66,27 @@ func _build() -> void:
 	var sub := UiKit.make_label("LAB DETECTIVES  ·  사라진 루비 지시약을 찾아라!", 19, UiKit.MINT)
 	sub.position = Vector2(76, 278)
 	add_child(sub)
-	var desc := UiKit.make_wrapped_label("축제 전날 밤, 과학실의 루비 지시약 500mL가 사라졌다.\n현장의 흰 가루와 초록 액체를 시험하고 증거를 조합·제시해 범인을 밝혀라!", 18, UiKit.SOFT_TEXT)
-	desc.position = Vector2(76, 310)
-	desc.size = Vector2(520, 56)
+	var desc := UiKit.make_wrapped_label("축제 전날 밤, 과학실의 루비 지시약 500mL가 사라졌다.\n흰 가루와 초록 액체를 시험·조합해 숨긴 범인을 밝혀라!", 17, UiKit.SOFT_TEXT)
+	desc.position = Vector2(76, 314)
+	desc.size = Vector2(566, 54)
 	add_child(desc)
 
 	# 메뉴 버튼
 	_start_btn = UiKit.make_button("시 작", "primary", 26, Vector2(292, 60))
 	_start_btn.name = "StartButton"
-	_start_btn.position = Vector2(74, 388)
+	_start_btn.position = Vector2(74, 392)
 	_start_btn.pressed.connect(_on_start_pressed)
 	add_child(_start_btn)
 	UiKit.add_pulse(_start_btn)
 
 	_select_btn = UiKit.make_button("사건 선택", "secondary", 21, Vector2(292, 50))
 	_select_btn.name = "CaseSelectButton"
-	_select_btn.position = Vector2(74, 458)
+	_select_btn.position = Vector2(74, 462)
 	_select_btn.pressed.connect(_on_select_pressed)
 	add_child(_select_btn)
 
 	var row1 := HBoxContainer.new()
-	row1.position = Vector2(74, 518)
+	row1.position = Vector2(74, 522)
 	row1.add_theme_constant_override("separation", 8)
 	add_child(row1)
 	_compendium_btn = UiKit.make_button("증거 도감", "ghost", 18, Vector2(142, 44))
@@ -107,7 +99,7 @@ func _build() -> void:
 	row1.add_child(_updates_btn)
 
 	var row2 := HBoxContainer.new()
-	row2.position = Vector2(74, 570)
+	row2.position = Vector2(74, 574)
 	row2.add_theme_constant_override("separation", 8)
 	add_child(row2)
 	_settings_btn = UiKit.make_button("설정", "ghost", 18, Vector2(142, 44))
@@ -120,7 +112,7 @@ func _build() -> void:
 	row2.add_child(_credits_btn)
 
 	_progress_lbl = UiKit.make_label("", 17, UiKit.GOLD_SOFT)
-	_progress_lbl.position = Vector2(76, 628)
+	_progress_lbl.position = Vector2(76, 630)
 	_progress_lbl.size = Vector2(520, 26)
 	add_child(_progress_lbl)
 

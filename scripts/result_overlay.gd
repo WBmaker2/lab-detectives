@@ -43,46 +43,48 @@ func _build() -> void:
 	_panel.anchor_bottom = 0.5
 	_panel.offset_left = -392.0
 	_panel.offset_right = 392.0
-	_panel.offset_top = -342.0
-	_panel.offset_bottom = 342.0
+	_panel.offset_top = -350.0
+	_panel.offset_bottom = 350.0
 	add_child(_panel)
 	var margin := UiKit.panel_body(_panel)
 	for side in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 22)
+		margin.add_theme_constant_override("margin_" + side, 16)
 	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 10)
+	col.add_theme_constant_override("separation", 5)
 	margin.add_child(col)
 
-	_title_lbl = UiKit.make_label("사건 해결!", 40, UiKit.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
+	_title_lbl = UiKit.make_label("사건 해결!", 36, UiKit.GOLD, HORIZONTAL_ALIGNMENT_CENTER)
 	col.add_child(_title_lbl)
-	_case_lbl = UiKit.make_label("", 20, UiKit.SOFT_TEXT, HORIZONTAL_ALIGNMENT_CENTER)
+	_case_lbl = UiKit.make_label("", 18, UiKit.SOFT_TEXT, HORIZONTAL_ALIGNMENT_CENTER)
 	col.add_child(_case_lbl)
 	_stars = StarDisplay.new()
-	_stars.custom_minimum_size = Vector2(340, 112)
+	_stars.custom_minimum_size = Vector2(340, 96)
 	_stars.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	col.add_child(_stars)
 
-	var stats_panel := UiKit.make_panel(12, UiKit.PANEL_DARK, Color("3a4370"), 1, 16)
+	var stats_panel := UiKit.make_panel(8, UiKit.PANEL_DARK, Color("3a4370"), 1, 16)
 	col.add_child(stats_panel)
 	var sbody := UiKit.panel_body(stats_panel)
-	sbody.add_theme_constant_override("margin_left", 16)
-	sbody.add_theme_constant_override("margin_right", 16)
+	sbody.add_theme_constant_override("margin_left", 12)
+	sbody.add_theme_constant_override("margin_right", 12)
+	sbody.add_theme_constant_override("margin_top", 4)
+	sbody.add_theme_constant_override("margin_bottom", 4)
 	_stats_grid = GridContainer.new()
 	_stats_grid.columns = 2
 	_stats_grid.add_theme_constant_override("h_separation", 18)
-	_stats_grid.add_theme_constant_override("v_separation", 7)
+	_stats_grid.add_theme_constant_override("v_separation", 3)
 	sbody.add_child(_stats_grid)
 
-	_unlock_panel = UiKit.make_panel(10, Color("2a2a1f"), UiKit.GOLD, 2, 14)
+	_unlock_panel = UiKit.make_panel(6, Color("2a2a1f"), UiKit.GOLD, 2, 14)
 	_unlock_panel.visible = false
 	col.add_child(_unlock_panel)
 	var ubody := UiKit.panel_body(_unlock_panel)
 	ubody.add_theme_constant_override("margin_left", 14)
 	ubody.add_theme_constant_override("margin_right", 14)
-	_unlock_lbl = UiKit.make_wrapped_label("", 19, UiKit.GOLD_SOFT, HORIZONTAL_ALIGNMENT_CENTER)
+	_unlock_lbl = UiKit.make_wrapped_label("", 17, UiKit.GOLD_SOFT, HORIZONTAL_ALIGNMENT_CENTER)
 	ubody.add_child(_unlock_lbl)
 
-	_advice_lbl = UiKit.make_wrapped_label("", 17, UiKit.MUTED, HORIZONTAL_ALIGNMENT_CENTER)
+	_advice_lbl = UiKit.make_wrapped_label("", 16, UiKit.MUTED, HORIZONTAL_ALIGNMENT_CENTER)
 	col.add_child(_advice_lbl)
 
 	var spacer := Control.new()
@@ -90,7 +92,7 @@ func _build() -> void:
 	col.add_child(spacer)
 
 	# 버튼
-	_next_btn = UiKit.make_button("다음 사건 ▸", "primary", 21, Vector2(0, 52))
+	_next_btn = UiKit.make_button("다음 사건 →", "primary", 20, Vector2(0, 48))
 	_next_btn.name = "NextCaseButton"
 	_next_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_next_btn.pressed.connect(_on_next)
@@ -98,17 +100,17 @@ func _build() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	col.add_child(row)
-	_retry_btn = UiKit.make_button("사건 다시 하기", "primary", 20, Vector2(0, 52))
+	_retry_btn = UiKit.make_button("사건 다시 하기", "primary", 19, Vector2(0, 48))
 	_retry_btn.name = "RetryButton"
 	_retry_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_retry_btn.pressed.connect(_on_retry)
 	row.add_child(_retry_btn)
-	_select_btn = UiKit.make_button("사건 선택", "secondary", 19, Vector2(0, 52))
+	_select_btn = UiKit.make_button("사건 선택", "secondary", 18, Vector2(0, 48))
 	_select_btn.name = "CaseSelectButton"
 	_select_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_select_btn.pressed.connect(_on_select)
 	row.add_child(_select_btn)
-	_title_btn = UiKit.make_button("타이틀", "ghost", 19, Vector2(0, 52))
+	_title_btn = UiKit.make_button("타이틀", "ghost", 18, Vector2(0, 48))
 	_title_btn.name = "TitleButton"
 	_title_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title_btn.pressed.connect(_on_title)
@@ -141,8 +143,10 @@ func show_result(summary: Dictionary, case_data: Dictionary, record: Dictionary,
 	if not new_unlocked.is_empty():
 		_unlock_panel.visible = true
 		var lines: Array = []
+		var titles: Dictionary = unlock_info.get("titles", {})
 		for cid in new_unlocked:
-			lines.append("새 사건 해금!  %s" % str(cid))
+			var tname: String = str(titles.get(str(cid), str(cid)))
+			lines.append("새 사건 해금!  %s" % tname)
 		if not new_evidence.is_empty():
 			lines.append("증거 도감에 %d장을 새로 기록했어요." % new_evidence.size())
 		_unlock_lbl.text = "\n".join(lines)
@@ -160,7 +164,7 @@ func show_result(summary: Dictionary, case_data: Dictionary, record: Dictionary,
 	var has_next: bool = not _next_case_id.is_empty()
 	_next_btn.visible = has_next
 	if has_next:
-		_next_btn.text = "다음 사건 ▸  %s" % _describe_next(next_case)
+		_next_btn.text = "다음 사건 →  %s" % _describe_next(next_case)
 		_add_pulse_once(_next_btn)
 		_retry_btn.remove_theme_stylebox_override("normal")
 		# 다음 사건이 있으면 그쪽을 기본 추천으로
@@ -187,10 +191,10 @@ func _add_pulse_once(btn: Button) -> void:
 	UiKit.add_pulse(btn)
 
 func _add_stat(label_text: String, value_text: String, value_color: Color) -> void:
-	var l := UiKit.make_label(label_text, 18, UiKit.MUTED)
+	var l := UiKit.make_label(label_text, 17, UiKit.MUTED)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_stats_grid.add_child(l)
-	var v := UiKit.make_label(value_text, 19, value_color, HORIZONTAL_ALIGNMENT_RIGHT)
+	var v := UiKit.make_label(value_text, 18, value_color, HORIZONTAL_ALIGNMENT_RIGHT)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_stats_grid.add_child(v)
 

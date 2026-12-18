@@ -25,6 +25,7 @@ func _ready() -> void:
 	_db = CaseDB.new()
 	_db.load_all()
 	_build()
+	Feel.wire_buttons(self)
 	SettingsData.apply_text_scale.call_deferred()
 
 func _build() -> void:
@@ -256,7 +257,7 @@ func _on_case_pressed(cid: String, card: PanelContainer) -> void:
 		Audio.play(Feel.SFX_WRONG, false, 1.0, 0.45)
 		return
 	Audio.unlock()
-	Feel.sfx(&"button_confirm", -5.0)
+	Feel.sfx(&"menu_confirm", -5.0)
 	_leaving = true
 	AppState.pending_case_id = cid
 	SceneTransition.change_scene(SCENE_CASE)

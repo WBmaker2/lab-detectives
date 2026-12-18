@@ -15,7 +15,7 @@ import soundfile as sf
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "sounds"
-SR = 22050
+SR = 12000
 OUT.mkdir(exist_ok=True)
 
 
@@ -98,10 +98,10 @@ def save(name: str, buf: np.ndarray, peak: float = 0.86) -> None:
 def make_title_theme() -> None:
     bpm = 84.0
     beat = 60.0 / bpm
-    bars = 4
-    total = beat * 4 * bars + 1.2
+    bars = 3
+    total = beat * 4 * bars + 1.0
     buf = np.zeros(int(total * SR), dtype=np.float64)
-    prog = [[50, 53, 57], [46, 50, 53], [41, 45, 48], [48, 52, 55]]  # Dm, Bb, F, C
+    prog = [[50, 53, 57], [46, 50, 53], [41, 45, 48]]  # Dm, Bb, F
     for b, chord in enumerate(prog):
         t0 = b * 4 * beat
         for n in chord:
@@ -112,7 +112,7 @@ def make_title_theme() -> None:
         for k, n in enumerate(arp):
             note(buf, t0 + k * beat, n, beat * 0.95, "sine", 0.15, a=0.01, d=0.18, s=0.35, r=0.25)
     melody = [(0.5, 74, 1.4), (2.0, 77, 1.0), (3.0, 76, 1.0), (4.5, 74, 1.2), (6.0, 70, 1.2), (7.5, 72, 0.9),
-              (8.5, 77, 1.4), (10.0, 81, 1.0), (11.0, 79, 1.0), (12.5, 76, 1.2), (14.0, 72, 1.0), (15.0, 74, 1.4)]
+              (8.5, 77, 1.4), (10.0, 81, 1.6)]
     for st, n, ln in melody:
         note(buf, st * beat, n, ln * beat, "bell", 0.13, a=0.01, d=0.2, s=0.35, r=0.5)
     save("title_theme.ogg", buf, 0.84)
@@ -121,10 +121,10 @@ def make_title_theme() -> None:
 def make_investigation() -> None:
     bpm = 96.0
     beat = 60.0 / bpm
-    bars = 5
+    bars = 4
     total = beat * 4 * bars + 1.0
     buf = np.zeros(int(total * SR), dtype=np.float64)
-    prog = [[45, 48, 52], [41, 45, 48], [48, 52, 55], [43, 47, 50], [45, 48, 52]]  # Am F C G Am
+    prog = [[45, 48, 52], [41, 45, 48], [48, 52, 55], [43, 47, 50]]  # Am F C G
     for b, chord in enumerate(prog):
         t0 = b * 4 * beat
         for n in chord:
@@ -139,8 +139,7 @@ def make_investigation() -> None:
         for k in (1, 3):
             add(buf, t0 + k * beat, osc(1200, 0.03, "sine", 0.05) * env_adsr(int(0.03 * SR), 0.001, 0.02, 0.0, 0.008))
     lead = [(0.0, 76, 1.0), (1.0, 72, 0.8), (2.0, 74, 1.2), (4.0, 77, 1.0), (5.0, 76, 0.8), (6.0, 72, 1.4),
-            (8.0, 79, 1.0), (9.0, 76, 0.8), (10.0, 74, 1.2), (12.0, 74, 1.0), (13.0, 71, 0.8), (14.0, 74, 1.4),
-            (16.0, 76, 1.0), (17.0, 79, 0.8), (18.0, 81, 1.2)]
+            (8.0, 79, 1.0), (9.0, 76, 0.8), (10.0, 74, 1.2), (12.0, 74, 1.0), (13.0, 71, 0.8), (14.0, 74, 1.4)]
     for st, n, ln in lead:
         note(buf, st * beat, n, ln * beat, "bell", 0.085, a=0.01, d=0.12, s=0.25, r=0.35)
     save("investigation.ogg", buf, 0.8)

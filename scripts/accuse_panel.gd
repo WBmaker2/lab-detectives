@@ -16,6 +16,8 @@ var _panel: PanelContainer
 var _wrong_lbl: Label
 var _culprit_buttons: Dictionary = {}
 var _place_buttons: Dictionary = {}
+var _culprit_box: VBoxContainer
+var _place_box: VBoxContainer
 var _cards: Dictionary = {}
 var _card_grid: GridContainer
 var _slots_lbl: Label
@@ -67,7 +69,7 @@ func _build() -> void:
 	_wrong_lbl = UiKit.make_label("오답 0회", 17, UiKit.CORAL)
 	_wrong_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(_wrong_lbl)
-	var x_btn := UiKit.make_button("✕", "ghost", 18, Vector2(44, 40))
+	var x_btn := UiKit.make_button("×", "ghost", 18, Vector2(44, 40))
 	x_btn.name = "CloseX"
 	x_btn.pressed.connect(_on_cancel)
 	head.add_child(x_btn)
@@ -84,55 +86,16 @@ func _build() -> void:
 	left.add_theme_constant_override("separation", 8)
 	body.add_child(left)
 	left.add_child(UiKit.make_label("① 범인은 누구인가?", 20, UiKit.CREAM))
-	_culprit_buttons.clear()
-	for raw in _case_data.get("suspects", []):
-		var s: Dictionary = raw
-		var sid: String = str(s.get("id", ""))
-		var b := Button.new()
-		b.name = "Culprit_%s" % sid
-		b.custom_minimum_size = Vector2(430, 62)
-		b.focus_mode = Control.FOCUS_ALL
-		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		b.pressed.connect(_on_culprit.bind(sid))
-		var row := HBoxContainer.new()
-		row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		row.offset_left = 16
-		row.offset_right = -16
-		row.add_theme_constant_override("separation", 10)
-		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(row)
-		var nl := UiKit.make_label(str(s.get("name", "")), 22, UiKit.CREAM)
-		nl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		nl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(nl)
-		var rl := UiKit.make_label(str(s.get("role", "")), 15, UiKit.MUTED)
-		rl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		rl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		rl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		rl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(rl)
-		left.add_child(b)
-		_culprit_buttons[sid] = {"button": b, "name": nl, "role": rl}
-
+	_culprit_box = VBoxContainer.new()
+	_culprit_box.add_theme_constant_override("separation", 8)
+	left.add_child(_culprit_box)
 	var gap := Control.new()
 	gap.custom_minimum_size = Vector2(0, 8)
 	left.add_child(gap)
 	left.add_child(UiKit.make_label("② 숨긴 곳은 어디인가?", 20, UiKit.CREAM))
-	_place_buttons.clear()
-	for raw in _case_data.get("accusation", {}).get("places", []):
-		if typeof(raw) != TYPE_DICTIONARY:
-			continue
-		var p: Dictionary = raw
-		var pid: String = str(p.get("id", ""))
-		var pb := Button.new()
-		pb.name = "Place_%s" % pid
-		pb.text = str(p.get("name", ""))
-		pb.custom_minimum_size = Vector2(430, 52)
-		pb.focus_mode = Control.FOCUS_ALL
-		pb.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		pb.pressed.connect(_on_place.bind(pid))
-		left.add_child(pb)
-		_place_buttons[pid] = pb
+	_place_box = VBoxContainer.new()
+	_place_box.add_theme_constant_override("separation", 8)
+	left.add_child(_place_box)
 
 	# 오른쪽: 증거 3장
 	var right := VBoxContainer.new()
@@ -188,11 +151,62 @@ func _build() -> void:
 
 # ---------- 열기/갱신 ----------
 
+func _populate_choices() -> void:
+	if not _culprit_buttons.is_empty():
+		return
+	for c in _culprit_box.get_children():
+		c.queue_free()
+	for raw in _case_data.get("suspects", []):
+		var s: Dictionary = raw
+		var sid: String = str(s.get("id", ""))
+		var b := Button.new()
+		b.name = "Culprit_%s" % sid
+		b.custom_minimum_size = Vector2(430, 62)
+		b.focus_mode = Control.FOCUS_ALL
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		b.pressed.connect(_on_culprit.bind(sid))
+		var row := HBoxContainer.new()
+		row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		row.offset_left = 16
+		row.offset_right = -16
+		row.add_theme_constant_override("separation", 10)
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(row)
+		var nl := UiKit.make_label(str(s.get("name", "")), 22, UiKit.CREAM)
+		nl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		nl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(nl)
+		var rl := UiKit.make_label(str(s.get("role", "")), 15, UiKit.MUTED)
+		rl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		rl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		rl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		rl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(rl)
+		_culprit_box.add_child(b)
+		_culprit_buttons[sid] = {"button": b, "name": nl, "role": rl}
+	for c in _place_box.get_children():
+		c.queue_free()
+	for raw in _case_data.get("accusation", {}).get("places", []):
+		if typeof(raw) != TYPE_DICTIONARY:
+			continue
+		var p: Dictionary = raw
+		var pid: String = str(p.get("id", ""))
+		var pb := Button.new()
+		pb.name = "Place_%s" % pid
+		pb.text = str(p.get("name", ""))
+		pb.custom_minimum_size = Vector2(430, 52)
+		pb.focus_mode = Control.FOCUS_ALL
+		pb.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		pb.pressed.connect(_on_place.bind(pid))
+		_place_box.add_child(pb)
+		_place_buttons[pid] = pb
+
 func open(case_data: Dictionary, flow: CaseFlow) -> void:
 	_case_data = case_data
 	_flow = flow
 	if _flow.state != CaseFlow.State.ACCUSING:
 		_flow.begin_accusation()
+	_populate_choices()
 	_culprit = ""
 	_place = ""
 	_picked = []

@@ -1,9 +1,10 @@
 # 과학 수사대: 사라진 용액 (Lab Detectives)
 
 > 밤의 과학실에서 사라진 **루비 지시약**을 찾아내는 **과학 추리 어드벤처** — Godot 4.8 · GDScript · 웹(Compatibility) · 한국어
-> **현재 상태 (2026-12-18):** **설계 완료, 구현 전.** 게임 코드는 아직 없습니다. 설계 문서·구현 계획·플레이테스트 스크립트가 모두 준비됐고, 새 세션에서 Phase 0부터 구현을 시작합니다. → [새 세션 시작 프롬프트](#새-세션-시작-프롬프트)
+> **현재 상태 (2026-12-18, v1.0.0):** **구현·웹 빌드·브라우저 QA 완료.** 사건 3개와 수사 데스크·시험·심문(모순 2단계·"이의 있습니다!")·지목·결과·해금·증거 도감·설정·일시정지·크레딧·업데이트 내역이 들어갔습니다. headless 자동 테스트 **547개 통과**, 웹 빌드 `build/web/`(**index.pck 1.52MB**, gzip 전체 **10.47MB**)를 ego-browser에서 사건 1~3 완주·새로고침 후 기록 유지까지 확인했습니다. 상세: [docs/final-evidence.md](docs/final-evidence.md) · [docs/phase3-gate.md](docs/phase3-gate.md) · [docs/asset-anatomy.md](docs/asset-anatomy.md). **남은 일:** 실제 학생 플레이테스트(3~5명)·사람의 손으로 소리 청취·태블릿 터치 확인·(선택) GitHub Pages 배포.
 > **네 번째 구현 추천 앱** — 첫 번째 [분수 젬 마스터](../fraction-gems/README.md), 두 번째 [분수 마법 카드 배틀: 균형의 탑](../../opencode/fractional-spire/README.md), 세 번째 [분수 비트: 박자 속 분수](../fraction-beat/README.md)는 모두 구현·배포 완료.
 > 아이디어 출처: [교육용 웹 게임 에셋 조합 아이디어 7 — 과학 수사대: 사라진 용액](../godot-asset-store/education-web-game-ideas-2026-12-15.md) (추천 시작 순서 4번의 두 번째 후보 — 분수 비트를 세 번째로 만든 뒤 남은 후보)
+> **실행·검증 방법**은 아래 [구현 환경](#구현-환경)과 [docs/final-evidence.md](docs/final-evidence.md)를 봅니다.
 
 ---
 
@@ -59,7 +60,10 @@ tools/build_web.py, tests/, dialogues/ 패턴을 재사용할 수 있어.
 | [implementation-plan.md](docs/implementation-plan.md) | 단계별 수업 교재(Phase 0~6), Step별 할 일·확인·게이트, 새 세션 시작 프롬프트, Phase별 프롬프트, 진행 체크리스트 | 매 세션 시작 |
 | [playtest-script.md](docs/playtest-script.md) | Phase 6 플레이테스트 준비·과제·관찰 기록표·6가지 통합 테스트 증거표·마무리 질문 | 실제 테스트 |
 | [UPDATELOG.md](docs/UPDATELOG.md) | 이 프로젝트의 업데이트 내역 | 변경할 때마다 |
-| [CHANGELOG.md](CHANGELOG.md) | 버전별 변경 이력 (현재 v0.1.0 설계 단계) | 변경할 때마다 |
+| [CHANGELOG.md](CHANGELOG.md) | 버전별 변경 이력 (현재 v1.0.0) | 변경할 때마다 |
+| [asset-anatomy.md](docs/asset-anatomy.md) | 신규 에셋 7종 실제 API·채택/폴백 결정·충돌 패치 기록 | 에셋을 손볼 때 |
+| [phase3-gate.md](docs/phase3-gate.md) | 우회·규칙 실측(시험 3회 제한·오답 축 메시지·조합 시도) | 규칙을 검증할 때 |
+| [final-evidence.md](docs/final-evidence.md) | 최종 증거: 자동 테스트 547개·웹 빌드 크기·브라우저 QA 표·6가지 테스트 상태 | 결과를 확인할 때 |
 
 참고 문서(프로젝트 밖):
 - [교육용 웹 게임 에셋 조합 아이디어 7 — 과학 수사대: 사라진 용액](../godot-asset-store/education-web-game-ideas-2026-12-15.md)
@@ -115,7 +119,7 @@ tools/build_web.py, tests/, dialogues/ 패턴을 재사용할 수 있어.
 
 ---
 
-## 폴더 구조 (구현 후 목표 — 현재는 `README.md`·`CHANGELOG.md`·`docs/`만 존재)
+## 폴더 구조 (v1.0.0 구현 기준)
 
 ```
 lab-detectives/
@@ -176,30 +180,46 @@ lab-detectives/
 
 ---
 
-## 구현 환경 (예정)
+## 구현 환경
 
 - **Godot:** 4.8 stable — `/Volumes/ External Drive 256G/Download-Ex/Godot.app/Contents/MacOS/Godot`
+- **MCP:** godot-ai(4.6.2)를 `~/.config/opencode/opencode.json`에서 활성화했습니다(에디터에 `addons/godot_ai` 플러그인 활성, 웹 빌드 제외).
 - **웹 템플릿:** `~/Library/Application Support/Godot/export_templates/4.8.stable/`
 - **프로젝트 설정 목표:** 기준 1280×720, stretch `canvas_items` + `expand`, 렌더러 **GL Compatibility**, 웹 프리셋 스레드 없음, 가로 전용(`orientation_guard.gd` 재사용).
-- **웹 크기 목표:** 원본 PCK 3MB 이하, gzip 전체 10.5MB 이하(wasm 약 9MB 포함).
+- **웹 크기:** 원본 PCK **1560.2KB (1.52MB)** ≤ 3MB, gzip 전체 **10.47MB** ≤ 10.5MB(wasm 약 9.08MB 포함).
 - **저장:** `user://lab_detectives_save.json`(사건 기록·도감·해금) + `user://lab_detectives_prefs.cfg`(접근성: 움직임 줄이기·글자 크기 3단계·타자기 속도 4단계·음소거·고대비 테마) + `user://settings.cfg`(Settings Menu Lite).
-- **구현 후 사용할 명령(현재 파일 없음):**
+- **실행·검증 명령:**
 
   ```bash
-  # headless 테스트 (Phase 0부터 추가)
-  "/Volumes/ External Drive 256G/Download-Ex/Godot.app/Contents/MacOS/Godot" --headless --path . -s res://tests/test_case_rules.gd
-  bash tests/run_all.sh
+  # 1) 에디터에서 열기 (godot-ai MCP가 켜져 있으면 편집기 세션이 자동 연결됩니다)
+  "/Volumes/ External Drive 256G/Download-Ex/Godot.app/Contents/MacOS/Godot" --editor --path .
 
-  # 웹 빌드 → build/web/ → 로컬 실행
+  # 2) headless 자동 테스트 5개 스위트 547개 검사
+  bash tests/run_all.sh
+  #    개별 실행 예
+  "/Volumes/ External Drive 256G/Download-Ex/Godot.app/Contents/MacOS/Godot" --headless --path . -s res://tests/test_case_rules.gd
+
+  # 3) 웹 빌드 → build/web/ → 로컬 실행 (8765는 이전 프로젝트 서비스 워커가 남을 수 있어 8766 권장)
   python3 tools/build_web.py
-  cd build/web && python3 -m http.server 8765 --bind 127.0.0.1
+  cd build/web && python3 -m http.server 8766 --bind 127.0.0.1
+
+  # 4) ego-browser 스모크(타이틀 → 사건 선택 → 사건 1 브리핑 캡처)
+  bash tools/qa_smoke.sh http://127.0.0.1:8766/
+
+  # 5) (선택) 오디오 다시 합성 / YARD 미러 재생성
+  ~/.local/bin/uv run --with soundfile --with numpy python tools/gen_audio.py
+  python3 tools/gen_yard_registry.py   # 이후 Godot --import 한 번
+
+  # 6) (선택) GitHub Pages 배포 — 원격 저장소(origin) 설정 후
+  bash tools/deploy_pages.sh
   ```
 
 ---
 
 ## 알려진 한계와 다음 단계
 
-- **아직 구현 전입니다.** 게임 코드·씬·애드온 설치·웹 빌드·배포·실제 학생 플레이테스트는 모두 진행하지 않았습니다. 이 폴더에는 설계 문서와 계획만 있습니다.
-- **설계상 확인이 필요한 것:** 사건 1이 너무 쉬워 한눈에 답이 보이는지, 시험 3회 제한이 빡빡하지 않은지, 조합 무작위 시도(최대 36쌍) 우회, 노트북 본문 가독성, 신규 에셋 7종의 실제 API·동작 차이. Phase 2~3에서 실측하고 필요하면 수치를 조정해 `docs/UPDATELOG.md`·`CHANGELOG.md`에 기록합니다.
-- **바로 다음 단계:** 새 세션에서 위 [새 세션 시작 프롬프트](#새-세션-시작-프롬프트)로 **Phase 0 Step 0.1**(Godot 4.8 프로젝트 생성)부터 시작합니다. 전체 일정은 [docs/implementation-plan.md](docs/implementation-plan.md) §0.3 로드맵을 봅니다.
+- **구현·웹 빌드·브라우저 QA 완료(v1.0.0).** 자동 테스트 547개 통과, 웹 빌드 크기 목표 달성, ego-browser에서 사건 1~3 완주·기록/설정 유지 확인.
+- **아직 하지 않은 것:** 실제 학생 3~5명 플레이테스트, 사람의 손으로 3사건 완주·소리 청취·태블릿 터치 실기기 확인, GitHub Pages 배포(원격 저장소 미설정, `tools/deploy_pages.sh` 준비됨). 소리의 음색·음량 균형은 사람이 들어 보며 최종 확인이 필요합니다.
+- **설계 확인 필요 항목:** 사건 1이 한눈에 너무 쉬운지, 시험 3회 제한의 체감 난이도, 노트북 본문 가독성(글자 크기 3단계), 조합 무작위 시도 우회는 실제 플레이테스트에서 확인합니다. 사건 3은 리트머스 1회 + 색표·빨간 병 조합으로 ★★★가 가능합니다(최적 2회 이하 조건 충족).
+- **에셋 기록:** 신규 7종 모두 채택(상세 API·충돌 패치는 [docs/asset-anatomy.md](docs/asset-anatomy.md)). YARD는 편집용 미러(B안)로 사용하고 웹 빌드에서는 제외합니다.
 - 변경이 생기면 이 파일·[CHANGELOG.md](CHANGELOG.md)·[docs/UPDATELOG.md](docs/UPDATELOG.md)를 함께 갱신합니다.

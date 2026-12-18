@@ -226,12 +226,12 @@ tools/build_web.py, tests/, dialogues/ 패턴을 재사용할 수 있어.
 | --- | --- |
 | Phase 0/1 설계 문서 (intake·design-brief·learning-loop-contract·level-plan·technical-design·asset-guide) | ☑ 완료 (2026-12-18) |
 | 구현 계획·플레이테스트 스크립트 문서 | ☑ 완료 (2026-12-18) |
-| Phase 0 프로젝트 초기화 + 사건 데이터·규칙 테스트 | ☐ |
-| Phase 1 신규 에셋 7종 해부·채택 결정 | ☐ |
-| Phase 2 그레이박스 수사 루프 | ☐ |
-| Phase 3 콘텐츠 완성·도감·해금·힌트 | ☐ |
-| Phase 4 손맛·프레젠테이션 | ☐ |
-| Phase 5 프레임·접근성·설정 | ☐ |
-| Phase 6 웹 빌드·QA·플레이테스트 | ☐ |
+| Phase 0 프로젝트 초기화 + 사건 데이터·규칙 테스트 | ☑ 완료 (2026-12-18, 테스트 117+178+141+60) |
+| Phase 1 신규 에셋 7종 해부·채택 결정 | ☑ 완료 (`docs/asset-anatomy.md`, `tests/test_assets.gd` 51개) |
+| Phase 2 그레이박스 수사 루프 | ☑ 완료 (`case_flow.gd`·`case_controller.gd`·세이브·테스트) |
+| Phase 3 콘텐츠 완성·도감·해금·힌트 | ☑ 완료 (사건 2·3, `docs/phase3-gate.md`) |
+| Phase 4 손맛·프레젠테이션 | ☑ 완료 (`feel.gd`·코드 벡터 아트·오디오·Phantom Camera·MarkdownLabel·모순 연출) |
+| Phase 5 프레임·접근성·설정 | ☑ 완료 (설정·일시정지·세로 안내·크레딧·업데이트 내역, 실제 학생/태블릿 확인은 남음) |
+| Phase 6 웹 빌드·QA·플레이테스트 | ◐ 웹 빌드·브라우저 QA 완료(`docs/final-evidence.md`), 실제 학생 플레이테스트·배포는 미실시 |
 
 > 각 Phase를 마칠 때마다 이 표를 갱신하고 `docs/UPDATELOG.md`·`CHANGELOG.md`에 기록합니다.

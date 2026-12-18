@@ -83,7 +83,7 @@ func _build() -> void:
 	_dots_lbl = UiKit.make_label("남은 시험 ●●●", 20, UiKit.GOLD_SOFT)
 	_dots_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(_dots_lbl)
-	var x_btn := UiKit.make_button("✕", "ghost", 18, Vector2(44, 40))
+	var x_btn := UiKit.make_button("×", "ghost", 18, Vector2(44, 40))
 	x_btn.name = "CloseX"
 	x_btn.pressed.connect(_on_close)
 	head.add_child(x_btn)
@@ -119,7 +119,7 @@ func _build() -> void:
 	_fx.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_result_box.add_child(_fx)
 	var res_panel := UiKit.make_panel(12, UiKit.PANEL_DARK, Color("3a4370"), 1, 16)
-	res_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	res_panel.custom_minimum_size = Vector2(0, 138)
 	_result_box.add_child(res_panel)
 	var res_body := UiKit.panel_body(res_panel)
 	res_body.add_theme_constant_override("margin_left", 14)
@@ -138,6 +138,8 @@ func _build() -> void:
 	_unlock_row.add_theme_constant_override("separation", 12)
 	_result_box.add_child(_unlock_row)
 	_unlock_title = UiKit.make_label("새 증거 카드!", 19, UiKit.MINT)
+	_unlock_title.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_unlock_title.custom_minimum_size = Vector2(150, 0)
 	_unlock_title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_unlock_row.add_child(_unlock_title)
 	_unlock_card = Button.new()
@@ -300,6 +302,7 @@ func _on_option(index: int) -> void:
 	if index < 0 or index >= options.size():
 		return
 	var option: Dictionary = options[index]
+	Feel.sfx(&"button_click", -6.0)
 	var result: Dictionary = _flow.run_test(str(option.get("id", "")))
 	if not bool(result.get("ok", false)):
 		refresh()

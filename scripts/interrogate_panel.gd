@@ -93,7 +93,7 @@ func _build() -> void:
 	sub.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sub.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(sub)
-	_x_btn = UiKit.make_button("✕", "ghost", 18, Vector2(44, 40))
+	_x_btn = UiKit.make_button("×", "ghost", 18, Vector2(44, 40))
 	_x_btn.name = "CloseX"
 	_x_btn.pressed.connect(_on_close)
 	head.add_child(_x_btn)
@@ -160,7 +160,7 @@ func _build() -> void:
 	_speech_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_speech_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sbox.add_child(_speech_lbl)
-	_speech_next_lbl = UiKit.make_label("클릭 / Enter ▸", 13, UiKit.INK_SOFT, HORIZONTAL_ALIGNMENT_RIGHT)
+	_speech_next_lbl = UiKit.make_label("클릭 / Enter →", 13, UiKit.INK_SOFT, HORIZONTAL_ALIGNMENT_RIGHT)
 	_speech_next_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sbox.add_child(_speech_next_lbl)
 	_hint_lbl = UiKit.make_wrapped_label("", 16, UiKit.GOLD_SOFT)
@@ -394,6 +394,7 @@ func _on_card_pressed(eid: String) -> void:
 		_selected_card = ""
 	else:
 		_selected_card = eid
+	Feel.sfx(&"button_click", -12.0)
 	for id in _cards.keys():
 		var c: EvidenceCard = _cards[id]
 		c.set_selected(str(id) == _selected_card, 1 if str(id) == _selected_card else 0)
@@ -534,7 +535,7 @@ func _do_present() -> void:
 	var objection: bool = bool(result.get("objection", false))
 	var matched: bool = bool(result.get("matched", false))
 	var dialogue_id: String = str(result.get("dialogue_id", ""))
-	if not dialogue_id.is_empty() and not FileAccess.file_exists("res://dialogues/%s.dialogue" % dialogue_id):
+	if dialogue_id.is_empty():
 		dialogue_id = str(CaseDB.suspect_by_id(_case_data, _suspect_id).get("default_dialogue_id", ""))
 	if objection:
 		_hint_lbl.text = ""

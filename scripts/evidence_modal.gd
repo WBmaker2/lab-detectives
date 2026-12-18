@@ -39,10 +39,12 @@ func _build() -> void:
 	_panel.anchor_bottom = 0.5
 	_panel.offset_left = -320.0
 	_panel.offset_right = 320.0
-	_panel.offset_top = -245.0
-	_panel.offset_bottom = 245.0
+	_panel.offset_top = -222.0
+	_panel.offset_bottom = 222.0
 	add_child(_panel)
 	_body = UiKit.panel_body(_panel)
+	for side in ["left", "right", "top", "bottom"]:
+		_body.add_theme_constant_override("margin_" + side, 20)
 	_box = VBoxContainer.new()
 	_box.add_theme_constant_override("separation", 10)
 	_body.add_child(_box)
@@ -64,7 +66,7 @@ func _build() -> void:
 	_box.add_child(_title_lbl)
 	# 본문 (MarkdownLabel + 스크롤)
 	_scroll = ScrollContainer.new()
-	_scroll.custom_minimum_size = Vector2(590, 210)
+	_scroll.custom_minimum_size = Vector2(590, 176)
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_box.add_child(_scroll)

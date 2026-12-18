@@ -1,5 +1,24 @@
 # 변경 이력 (CHANGELOG)
 
+## v1.0.0 — 2026-12-18 (구현 완료)
+
+### 추가
+- **게임 본편:** 사건 3개(사라진 루비 용액·뜨는 달걀과 사라진 소금물·색이 변한 세 병), 수사 데스크(무대·장소 탭·핫스팟·루페·행동 독·증거 노트북·체크리스트), 증거 카드/관찰 메모 팝업, 시험 패널(4종·3회 제한·연출·결과), 심문 패널(3인·말풍선 타자기·증거 제시·"이의 있습니다!" 배너), 지목 패널(오답 축별 메시지·즉시 재지목), 해결 엔딩 대화, 결과 오버레이(별·기록·해금·다음 사건·다시 하기).
+- **화면:** 타이틀(밤 과학실 배경·루페·진행도), 사건 선택(해금·최고 별·잠금 사유), 설정(볼륨·음소거·움직임 줄이기·고대비·글자 크기 3단계·타자기 속도 4단계·전체화면·VSync), 크레딧·업데이트 내역, 증거 도감(32장·미발견 힌트), 일시정지, 세로 화면 안내.
+- **데이터:** `data/cases.json`(사건 3개·증거 32장·시험 12종·조합 3·모순 4·힌트), `dialogues/*.dialogue` 28개, `data/updates.json`, `data/yard_registries/`(YARD 미러 32개).
+- **코드:** `scripts/`(CaseDB·CaseRules·CaseFlow·CaseStateChart·SaveGame·Feel·StageView·StageArt·Lupe·SuspectView·EvidenceCard·TestPanel·InterrogatePanel·AccusePanel·DialogueBridge·ResultOverlay·PauseOverlay·SettingsPanel·CompendiumPanel·CreditsPanel·타이틀/사건 선택/수사 컨트롤러 등), `tests/` 5개 스위트(547개 검사), `tools/`(`build_web.py`, `gen_audio.py`, `gen_yard_registry.py`, `qa_smoke.sh`, `deploy_pages.sh`).
+- **에셋 7종:** Dialogue Manager 4.2.0, MarkdownLabel 1.4.0, Phantom Camera 0.12.1.1, Fancy StyleBoxes 1.3.5, ForgeJSONGD 5.1.2, YARD 1.4.0-dev(미러·개발 도구), Godot State Charts 0.22.5 + 선행 프로젝트 재사용 에셋(Saltmire Spark·Juice, GodotX Label Up, PulseLite UI Sounds, Settings Menu Lite, Universal Transition Shader, @icons, Noto Sans KR 서브셋).
+- **오리지널 요소:** 코드 벡터 아트(무대 3종·타이틀·루페·용의자 3인·카드 배지·배너), 합성 OGG 11개(`tools/gen_audio.py`), `CREDITS.md`, `icon.svg`.
+
+### 검증·조정
+- 자동 테스트 547개 통과, 웹 빌드 `index.pck` 1.52MB·gzip 전체 10.47MB.
+- ego-browser에서 사건 1~3 완주·오답 지목·새로고침 후 기록/설정 유지·도감 32/32·크레딧/업데이트 내역·일시정지 확인. 기록: `docs/final-evidence.md`, `docs/phase3-gate.md`, `docs/asset-anatomy.md`.
+- 수정: 오토로드 `Transition`→`SceneTransition`, Phantom Camera 우선순위(0/5/10/50), 지목 선택지 생성 시점, export에서 심문 반응 대사가 기본값으로 고정되던 문제, 결과 오버레이·타이틀 레이아웃, 없는 글리프 교체, 독 버튼 44px.
+- 사건 3은 리트머스 1회 + 색표·빨간 병 조합으로 ★★★ 가능(최적 2회 이하 조건 충족).
+
+### 남은 일
+- 실제 학생 플레이테스트(3~5명), 사람의 손으로 3사건 완주·소리 청취·태블릿 터치 실기기 확인, GitHub Pages 배포(원격 저장소 미설정).
+
 ## v0.1.0 — 2026-12-18 (설계 단계, 구현 전)
 
 ### 추가

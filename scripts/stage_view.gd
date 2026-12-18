@@ -30,7 +30,7 @@ var _built: bool = false
 var _focus_id: String = ""
 var _hover_id: String = ""
 var _camera_center: Vector2 = Vector2(480, 270)
-var _zoom_factor: float = 1.0
+var _view_factor: float = 1.0
 
 func _init() -> void:
 	stretch = true
@@ -143,7 +143,7 @@ func _update_zoom() -> void:
 			p.zoom = bz * factor
 	if focus_pcam != null:
 		focus_pcam.zoom = bz * FOCUS_ZOOM
-	_zoom_factor = bz.x * FOCUS_ZOOM
+	# 마커 위치는 월드 좌표 그대로 두고, 화면→월드 환산에만 _view_factor를 쓴다
 
 ## 사건 데이터로 장소별 카메라와 첫 장소를 준비한다.
 func configure(case_data: Dictionary) -> void:
@@ -162,7 +162,7 @@ func configure(case_data: Dictionary) -> void:
 		loc_pcams[lid] = p
 	_set_priority(focus_pcam, FOCUS_INACTIVE)
 	_focus_id = ""
-	_zoom_factor = 1.0
+	_view_factor = 1.0
 	_update_zoom()
 	if not case_data.get("locations", []).is_empty():
 		show_location(str(case_data["locations"][0]["id"]), false)
@@ -206,6 +206,7 @@ func show_location(location_id: String, animate: bool = true) -> void:
 		var l2: Dictionary = CaseDB.location_by_id(_case_data, str(lid))
 		p.zoom = bz * float(l2.get("cam_zoom", 1.0))
 	_camera_center = BASE_SIZE * 0.5
+	_view_factor = 1.0
 
 func mark_visited(hotspot_id: String) -> void:
 	if markers.has(hotspot_id) and markers[hotspot_id] != null:
@@ -228,6 +229,7 @@ func focus_hotspot(hotspot_id: String) -> void:
 	var max_c := BASE_SIZE - Vector2(half.x, half.y - 10.0)
 	var center := Vector2(clampf(target.x, min_c.x, max_c.x), clampf(target.y, min_c.y, max_c.y))
 	_focus_id = hotspot_id
+	_view_factor = FOCUS_ZOOM
 	focus_pcam.position = center
 	focus_pcam.zoom = _base_zoom() * FOCUS_ZOOM
 	if focus_pcam.tween_resource != null:
@@ -239,6 +241,7 @@ func focus_hotspot(hotspot_id: String) -> void:
 func release_hotspot_focus() -> void:
 	_focus_id = ""
 	_camera_center = BASE_SIZE * 0.5
+	_view_factor = 1.0
 	_set_priority(focus_pcam, FOCUS_INACTIVE)
 
 func _set_priority(p: PhantomCamera2D, value: int) -> void:
@@ -260,7 +263,7 @@ func _local_to_world(local_pos: Vector2) -> Vector2:
 	if cs.x < 8.0 or cs.y < 8.0:
 		return Vector2(-9999, -9999)
 	var uv: Vector2 = local_pos / cs
-	var view_world: Vector2 = BASE_SIZE / _zoom_factor
+	var view_world: Vector2 = BASE_SIZE / maxf(0.1, _view_factor)
 	return _camera_center + (uv - Vector2(0.5, 0.5)) * view_world
 
 func _hit_test(local_pos: Vector2) -> String:

@@ -90,6 +90,7 @@ func _ready() -> void:
 	_refresh_all(true)
 	_play_investigation_music()
 	Audio.unlock()
+	Feel.wire_buttons(self)
 	SettingsData.apply_text_scale.call_deferred()
 	# 브리핑 대화 → 수사 시작
 	_start_briefing()
@@ -206,14 +207,14 @@ func _build_stage_area() -> void:
 
 	_location_tabs = HBoxContainer.new()
 	_location_tabs.name = "LocationTabs"
-	_location_tabs.position = Vector2(STAGE_RECT.position.x, STAGE_RECT.end.y + 8)
-	_location_tabs.size = Vector2(STAGE_RECT.size.x, 42)
+	_location_tabs.position = Vector2(STAGE_RECT.position.x, STAGE_RECT.end.y + 6)
+	_location_tabs.size = Vector2(STAGE_RECT.size.x, 44)
 	_location_tabs.add_theme_constant_override("separation", 8)
 	add_child(_location_tabs)
 	for raw in _case_data.get("locations", []):
 		var loc: Dictionary = raw
 		var lid: String = str(loc.get("id", ""))
-		var b := UiKit.make_button(str(loc.get("name", "")), "ghost", 19, Vector2(0, 42))
+		var b := UiKit.make_button(str(loc.get("name", "")), "ghost", 19, Vector2(0, 44))
 		b.name = "LocTab_%s" % lid
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(_on_location_pressed.bind(lid))
@@ -222,29 +223,29 @@ func _build_stage_area() -> void:
 
 	_hotspot_strip = HBoxContainer.new()
 	_hotspot_strip.name = "HotspotStrip"
-	_hotspot_strip.position = Vector2(STAGE_RECT.position.x, STAGE_RECT.end.y + 56)
-	_hotspot_strip.size = Vector2(STAGE_RECT.size.x, 34)
+	_hotspot_strip.position = Vector2(STAGE_RECT.position.x, STAGE_RECT.end.y + 51)
+	_hotspot_strip.size = Vector2(STAGE_RECT.size.x, 36)
 	_hotspot_strip.add_theme_constant_override("separation", 6)
 	add_child(_hotspot_strip)
 
 func _build_dock() -> void:
 	var dock := UiKit.make_panel(0, Color("1a2044"), Color("3a4370"), 2, 18)
 	dock.name = "ActionDock"
-	dock.position = Vector2(12, 576)
-	dock.size = Vector2(752, 136)
+	dock.position = Vector2(12, 572)
+	dock.size = Vector2(752, 142)
 	add_child(dock)
 	var body := UiKit.panel_body(dock)
 	body.add_theme_constant_override("margin_left", 8)
 	body.add_theme_constant_override("margin_right", 8)
-	body.add_theme_constant_override("margin_top", 6)
-	body.add_theme_constant_override("margin_bottom", 6)
+	body.add_theme_constant_override("margin_top", 2)
+	body.add_theme_constant_override("margin_bottom", 2)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	body.add_child(row)
 
 	_lupe = Lupe.new()
-	_lupe.size = Vector2(112, 118)
-	_lupe.custom_minimum_size = Vector2(112, 118)
+	_lupe.size = Vector2(112, 124)
+	_lupe.custom_minimum_size = Vector2(112, 124)
 	_lupe.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(_lupe)
 	_lupe.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -255,7 +256,7 @@ func _build_dock() -> void:
 	_bubble_panel = UiKit.make_panel(0, UiKit.CREAM, UiKit.GOLD, 3, 16)
 	_bubble_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_bubble_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_bubble_panel.custom_minimum_size = Vector2(0, 112)
+	_bubble_panel.custom_minimum_size = Vector2(0, 116)
 	_bubble_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	_bubble_panel.tooltip_text = "루페에게 힌트 묻기 (H)"
 	_bubble_panel.gui_input.connect(_on_lupe_gui_input)
@@ -283,18 +284,18 @@ func _build_dock() -> void:
 
 	var actions := VBoxContainer.new()
 	actions.custom_minimum_size = Vector2(232, 0)
-	actions.add_theme_constant_override("separation", 4)
+	actions.add_theme_constant_override("separation", 2)
 	actions.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(actions)
-	_test_btn = UiKit.make_button("시험하기", "mint", 18, Vector2(232, 38))
+	_test_btn = UiKit.make_button("시험하기", "mint", 18, Vector2(232, 44))
 	_test_btn.name = "TestButton"
 	_test_btn.pressed.connect(_on_test_pressed)
 	actions.add_child(_test_btn)
-	_interrogate_btn = UiKit.make_button("용의자 심문", "secondary", 18, Vector2(232, 38))
+	_interrogate_btn = UiKit.make_button("용의자 심문", "secondary", 18, Vector2(232, 44))
 	_interrogate_btn.name = "InterrogateButton"
 	_interrogate_btn.pressed.connect(_on_interrogate_pressed)
 	actions.add_child(_interrogate_btn)
-	_accuse_btn = UiKit.make_button("지목하기", "danger", 18, Vector2(232, 38))
+	_accuse_btn = UiKit.make_button("지목하기", "danger", 18, Vector2(232, 44))
 	_accuse_btn.name = "AccuseButton"
 	_accuse_btn.pressed.connect(_on_accuse_pressed)
 	actions.add_child(_accuse_btn)
@@ -547,7 +548,7 @@ func _update_hotspot_strip() -> void:
 		var h: Dictionary = raw
 		var hid: String = str(h.get("id", ""))
 		var visited: bool = _flow.is_visited(hid)
-		var b := UiKit.make_button(("✓ " if visited else "") + str(h.get("name", "")), "ghost", 14, Vector2(0, 34))
+		var b := UiKit.make_button(("✓ " if visited else "") + str(h.get("name", "")), "ghost", 14, Vector2(0, 36))
 		b.name = "HotspotBtn_%s" % hid
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.clip_text = true
@@ -752,17 +753,18 @@ func _on_evidence_added(evidence_id: String, source: String) -> void:
 	_rebuild_notebook()
 	_update_checklist()
 	_hint_idle_t = 0.0
-	var card_node: EvidenceCard = _card_nodes.get(evidence_id, null) as EvidenceCard
 	if source == "hotspot" or source == "combination":
 		# 노트북 카드 위에서 반짝 + 카드 팝 + "새 증거!" (스파크는 Spark 풀 사용)
-		if card_node != null:
-			call_deferred("_evidence_pop", card_node, source)
+		call_deferred("_evidence_pop_by_id", evidence_id, source)
 	else:
 		# 시험·모순은 해당 패널이 연출을 맡고 여기서는 소리만
 		Feel.play_sound(Feel.SFX_PICKUP, 1.08, 0.5)
 
-func _evidence_pop(card_node: EvidenceCard, source: String) -> void:
-	if card_node == null or not is_instance_valid(card_node) or not is_inside_tree():
+func _evidence_pop_by_id(evidence_id: String, source: String) -> void:
+	if not is_inside_tree():
+		return
+	var card_node: EvidenceCard = _card_nodes.get(evidence_id, null) as EvidenceCard
+	if card_node == null or not is_instance_valid(card_node):
 		return
 	var pos: Vector2 = card_node.get_global_rect().get_center()
 	Feel.evidence_get(card_node, pos, "새 사실!" if source == "combination" else "새 증거!")
@@ -925,7 +927,8 @@ func _restart_case() -> void:
 func _open_pause() -> void:
 	if _leaving or _pause.visible:
 		return
-	if _dialogue.is_active() or _test_panel.visible or _accuse.visible or _interrogate.visible or _evidence_modal.is_open() or _result.visible:
+	# 대화 중에도 Esc로 일시정지할 수 있다 (일시정지 중에는 타이머·타이핑이 멈춤)
+	if _test_panel.visible or _accuse.visible or _interrogate.visible or _evidence_modal.is_open() or _result.visible:
 		return
 	_pause.open("%s · %s" % [_case_data.get("title", ""), _case_data.get("subtitle", "")])
 
@@ -1098,7 +1101,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_on_hint_pressed()
 	elif k.keycode == KEY_ESCAPE:
-		if _any_modal_open():
+		if _pause.visible or _evidence_modal.is_open() or _test_panel.visible or _interrogate.visible or _accuse.visible or _result.visible:
 			return
 		get_viewport().set_input_as_handled()
 		_open_pause()

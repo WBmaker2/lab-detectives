@@ -57,7 +57,7 @@ func _draw() -> void:
 		if earned and p > 0.72:
 			# 통통 튀는 오버슛
 			scale_p += sin((p - 0.72) / 0.28 * PI) * 0.22
-		var r: float = 34.0 * (scale_p if earned else 1.0)
+		var r: float = 30.0 * (scale_p if earned else 1.0)
 		var col: Color = UiKit.GOLD if earned else Color("2a3160")
 		if earned:
 			draw_circle(center, r * 1.45, Color(1.0, 0.81, 0.36, 0.10 + 0.10 * p))
