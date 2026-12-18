@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EvidenceDef" load_steps=2 format=3 uid="uid://lnnhltjrvpn42"]
+
+[ext_resource type="Script" uid="uid://cbct5v6p4bm1d" path="res://scripts/evidence_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "e_roster"
+title = "과학 도우미 명단"
+kind = "observation"
+icon = "list"
+body_md = "방과 후 과학실 정리 담당\n\n- **민준**: 요오드·녹말 담당\n- **서연**: 쿠키 실험·베이킹소다 담당\n- **도윤**: 전자기·철 가루 담당"
+hint = "복도 게시판의 명단을 조사하면 얻어요."

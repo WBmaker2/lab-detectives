@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EvidenceDef" load_steps=2 format=3 uid="uid://5etsdj2vnr66e"]
+
+[ext_resource type="Script" uid="uid://cbct5v6p4bm1d" path="res://scripts/evidence_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "e2_contradiction"
+title = "민준의 모순"
+kind = "contradiction"
+icon = "bolt"
+body_md = "민준: C병은 그냥 물 같다고 했지?\n\n그런데 달걀(1.03)이 C에서 **떴어요**! C는 달걀보다 진한 **진한 소금물(1.2)**.\n\n소금물 담당이 C가 소금물인 걸 몰랐다고?"
+hint = "민준에게 달걀 시험 결과를 제시하면 얻어요."

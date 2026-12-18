@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EvidenceDef" load_steps=2 format=3 uid="uid://8kgrlp6oc5mtd"]
+
+[ext_resource type="Script" uid="uid://cbct5v6p4bm1d" path="res://scripts/evidence_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "e3_litmus_result"
+title = "리트머스 시험 결과"
+kind = "test"
+icon = "flask"
+body_md = "리트머스 종이를 적신 결과\n\n- **병 A**: 빨강 → 산성\n- **병 B**: 변화 없음 → 중성\n- **병 C**: 파랑 → 염기성\n\n→ A는 **레몬 원액**, B는 증류수, C는 베이킹소다 물!"
+hint = "리트머스 종이 시험으로 얻어요."

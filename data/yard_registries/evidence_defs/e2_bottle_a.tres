@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EvidenceDef" load_steps=2 format=3 uid="uid://8s6c3oa6dd86a"]
+
+[ext_resource type="Script" uid="uid://cbct5v6p4bm1d" path="res://scripts/evidence_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "e2_bottle_a"
+title = "병 A — 연한 노란 액체"
+kind = "observation"
+icon = "drop"
+body_md = "병 A에는 **연한 노란 액체**가 들어 있어요.\n\n물과 섞이지 않는 기름 같아요."
+hint = "실험대의 병 A를 조사하면 얻어요."

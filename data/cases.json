@@ -1,0 +1,331 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "case-1",
+      "title": "사라진 루비 용액",
+      "subtitle": "용해도 · 요오드 · 자성 · 지시약 색",
+      "summary": "과학실의 루비 지시약 500mL가 사라졌다. 현장의 흰 가루와 초록 액체의 정체를 밝혀라.",
+      "tests_limit": 3,
+      "optimal_tests": 2,
+      "brief_dialogue_id": "c1_brief",
+      "locations": [
+        {
+          "id": "bench",
+          "name": "실험대",
+          "bg": "bench",
+          "hotspots": [
+            {"id": "h_powder", "name": "흰 가루 더미", "pos": [300, 402], "gives": "e_powder_raw", "text": "정체 모를 흰 가루. 만져 보니 미세하고 부드러워요.", "accent": "#fff4d6"},
+            {"id": "h_beaker_a", "name": "비커 A", "pos": [452, 336], "gives": "e_beaker_a", "text": "맑은 무색 액체. 냄새가 살짝 시큼해요.", "accent": "#bfe9ff"},
+            {"id": "h_beaker_b", "name": "비커 B", "pos": [560, 336], "gives": "e_beaker_b", "text": "맑은 무색 액체. 냄새가 없어요.", "accent": "#bfe9ff"},
+            {"id": "h_beaker_c", "name": "비커 C", "pos": [668, 336], "gives": "e_beaker_c", "text": "연한 초록빛 액체! 왜 초록색일까요?", "accent": "#7ef0c0"},
+            {"id": "h_bottle", "name": "빈 유리병", "pos": [806, 252], "gives": "e_bottle", "text": "라벨: 루비 지시약 500mL. 안이 완전히 비어 있어요.", "accent": "#ffcf5c"}
+          ]
+        },
+        {
+          "id": "cabinet",
+          "name": "시약장",
+          "bg": "cabinet",
+          "hotspots": [
+            {"id": "h_inventory", "name": "시약 목록표", "pos": [250, 252], "gives": "e_inventory", "text": "녹말·베이킹소다·소금·철 가루 / 증류수·식초·레몬즙이 보관되어 있어요.", "accent": "#fff4d6"},
+            {"id": "h_chart", "name": "지시약 색표", "pos": [556, 228], "gives": "e_color_chart", "text": "루비 지시약: 산성 빨강 · 중성 보라 · 염기성 초록.", "accent": "#ffcf5c"},
+            {"id": "h_empty", "name": "빈 칸(지시약 자리)", "pos": [806, 328], "gives": "", "text": "루비 지시약 500mL 자리가 비어 있어요.", "text_if_owned": "실험대에서 본 빈 병과 같은 크기예요. 여기 있던 게 사라졌나 봐요.", "accent": "#9aa0c0"}
+          ]
+        },
+        {
+          "id": "corridor",
+          "name": "복도 게시판",
+          "bg": "corridor",
+          "hotspots": [
+            {"id": "h_roster", "name": "과학 도우미 명단", "pos": [312, 252], "gives": "e_roster", "text": "민준—요오드·녹말 / 서연—베이킹소다 / 도윤—철 가루.", "accent": "#7ef0c0"},
+            {"id": "h_cctv", "name": "출입 기록 메모", "pos": [640, 262], "gives": "e_cctv", "text": "17:20 이후 과학실 출입 기록이 없어요 — 안에 있던 사람이 가져갔어요.", "accent": "#bfe9ff"}
+          ]
+        }
+      ],
+      "evidence": [
+        {"id": "e_powder_raw", "title": "정체 모를 흰 가루", "kind": "observation", "icon": "search",
+         "body_md": "실험대 위에 남은 미세하고 부드러운 흰 가루.\n\n**어떤 물질인지 시험으로 밝혀야 한다.**", "hint": "실험대의 흰 가루 더미를 조사하면 얻어요."},
+        {"id": "e_beaker_a", "title": "비커 A — 시큼한 액체", "kind": "observation", "icon": "drop",
+         "body_md": "맑고 무색인 액체.\n\n냄새를 맡아 보니 살짝 **시큼해요**. 식초 같기도 한데…?", "hint": "실험대의 비커 A를 조사하면 얻어요."},
+        {"id": "e_beaker_b", "title": "비커 B — 무취 액체", "kind": "observation", "icon": "drop",
+         "body_md": "맑고 무색인 액체.\n\n냄새가 없어요.", "hint": "실험대의 비커 B를 조사하면 얻어요."},
+        {"id": "e_beaker_c", "title": "비커 C — 연한 초록빛 액체", "kind": "observation", "icon": "drop",
+         "body_md": "**연한 초록빛**을 띠는 액체.\n\n왜 초록색일까요? 색표와 대조해 볼 필요가 있어요.", "hint": "실험대의 비커 C를 조사하면 얻어요."},
+        {"id": "e_bottle", "title": "빈 루비 지시약 병", "kind": "observation", "icon": "bottle",
+         "body_md": "라벨에는 **루비 지시약 500mL**라고 적혀 있는데, 안이 완전히 비어 있어요.", "hint": "실험대의 빈 유리병을 조사하면 얻어요."},
+        {"id": "e_inventory", "title": "시약 목록표", "kind": "observation", "icon": "list",
+         "body_md": "과학실에 보관된 물질\n\n- 가루: **녹말 · 베이킹소다 · 소금 · 철 가루**\n- 용액: 증류수 · 식초 · 레몬즙", "hint": "시약장의 시약 목록표를 조사하면 얻어요."},
+        {"id": "e_color_chart", "title": "루비 지시약 색표", "kind": "rule", "icon": "chart",
+         "body_md": "# 루비 지시약 색표\n\n- **산성**: 빨강\n- **중성**: 보라\n- **염기성**: 초록", "hint": "시약장의 지시약 색표를 조사하면 얻어요."},
+        {"id": "e_roster", "title": "과학 도우미 명단", "kind": "observation", "icon": "list",
+         "body_md": "방과 후 과학실 정리 담당\n\n- **민준**: 요오드·녹말 담당\n- **서연**: 쿠키 실험·베이킹소다 담당\n- **도윤**: 전자기·철 가루 담당", "hint": "복도 게시판의 명단을 조사하면 얻어요."},
+        {"id": "e_cctv", "title": "출입 기록 메모", "kind": "observation", "icon": "list",
+         "body_md": "금요일 **17:20 이후** 과학실 출입 기록이 없어요.\n\n문은 안에서 잠겨 있었어요 — 범인은 안에 있던 세 명 중 하나!", "hint": "복도 게시판의 출입 기록을 조사하면 얻어요."},
+        {"id": "e_powder_baking", "title": "현장 가루 = 베이킹소다", "kind": "test", "icon": "flask",
+         "body_md": "현장의 흰 가루에 식초를 넣자 **거품이 부글부글**!\n\n베이킹소다는 산과 만나 **이산화탄소** 거품을 내요.\n\n→ 현장 가루는 **베이킹소다**!", "hint": "현장 가루에 식초 넣기 시험을 하면 얻어요."},
+        {"id": "e_green_indicator", "title": "초록 액체의 정체", "kind": "combination", "icon": "puzzle",
+         "body_md": "색표: 산성 빨강 · 중성 보라 · **염기성 초록**\n\n초록 액체는 염기성에서 루비 지시약이 변한 색!\n\n→ 초록 액체 = **루비 지시약 + 베이킹소다 물**", "hint": "색표와 비커 C를 노트북에서 조합하면 얻어요."},
+        {"id": "e_seoyeon_contradiction", "title": "서연의 모순", "kind": "contradiction", "icon": "bolt",
+         "body_md": "서연: 쿠키 만들 때 쓴 베이킹소다라고 인정했지?\n\n그런데 초록 액체는 **루비 지시약 + 베이킹소다 물**!\n\n베이킹소다를 만졌다면서 초록 액체가 루비 지시약인 줄 몰랐다고?", "hint": "서연에게 가루 증거 → 초록 증거 순서로 제시하면 얻어요."}
+      ],
+      "tests": {
+        "target_name": "현장 흰 가루",
+        "options": [
+          {"id": "iodine", "name": "요오드 반응", "icon": "drop", "fx": "iodine", "unlocks": null,
+           "result_md": "변화 없음 — 녹말이라면 **청람색**으로 변해야 해요. 현장 가루는 녹말이 아니에요."},
+          {"id": "water", "name": "물에 녹이기", "icon": "drop", "fx": "water", "unlocks": null,
+           "result_md": "잘 녹고 미끌거려요 — 녹말(거의 안 녹음)도 철 가루(안 녹음)도 아니에요. **베이킹소다나 소금** 후보!"},
+          {"id": "magnet", "name": "자석 대기", "icon": "magnet", "fx": "magnet", "unlocks": null,
+           "result_md": "자석에 붙지 않아요 — **철 가루가 아니에요**."},
+          {"id": "vinegar", "name": "식초 넣기", "icon": "bubble", "fx": "fizz", "unlocks": "e_powder_baking",
+           "result_md": "거품이 부글부글! **베이킹소다**만 식초와 만나 이산화탄소 거품을 내요."}
+        ]
+      },
+      "combinations": [
+        {"a": "e_color_chart", "b": "e_beaker_c", "result": "e_green_indicator", "fx": "spark"}
+      ],
+      "contradictions": [
+        {"suspect": "seoyeon", "evidence": "e_powder_baking", "requires_flags": [], "sets_flags": ["yeon_admitted_baking"], "unlock_evidence": null, "objection": false, "dialogue_id": "c1_seoyeon_admits"},
+        {"suspect": "seoyeon", "evidence": "e_green_indicator", "requires_flags": ["yeon_admitted_baking"], "sets_flags": [], "unlock_evidence": "e_seoyeon_contradiction", "objection": true, "dialogue_id": "c1_seoyeon_objection"}
+      ],
+      "suspects": [
+        {"id": "minjun", "name": "민준", "role": "요오드·녹말 담당", "dialogue_id": "c1_minjun", "default_dialogue_id": "c1_minjun_default"},
+        {"id": "seoyeon", "name": "서연", "role": "쿠키 실험·베이킹소다 담당", "dialogue_id": "c1_seoyeon", "default_dialogue_id": "c1_seoyeon_default"},
+        {"id": "doyoon", "name": "도윤", "role": "전자기·철 가루 담당", "dialogue_id": "c1_doyoon", "default_dialogue_id": "c1_doyoon_default"}
+      ],
+      "accusation": {
+        "culprits": ["minjun", "seoyeon", "doyoon"],
+        "places": [
+          {"id": "beaker-a", "name": "비커 A (시큼한 액체)"},
+          {"id": "beaker-b", "name": "비커 B (무취 액체)"},
+          {"id": "beaker-c", "name": "비커 C (연한 초록빛)"}
+        ],
+        "required_evidence": ["e_powder_baking", "e_green_indicator", "e_seoyeon_contradiction"],
+        "evidence_slots": 3,
+        "answer": {"culprit": "seoyeon", "place": "beaker-c"},
+        "wrong_messages": {
+          "culprit": "범인이 달라요 — 현장 가루와 초록 액체, 그 모순을 설명할 수 있는 사람은 따로 있어요.",
+          "place": "숨긴 곳이 달라요 — 색표와 비커를 다시 대조해 보세요. 초록색이 힌트예요.",
+          "evidence": "증거 3장이 사건을 빈틈없이 설명하지 못해요 — 시험으로 밝힌 사실 · 조합한 사실 · 잡아낸 모순을 하나씩 골라 보세요."
+        },
+        "ending_dialogue_id": "c1_ending"
+      },
+      "hints": [
+        {"when": "tests_exhausted", "text": "시험을 다 썼어요. 결정적 증거를 얻지 못했다면 '사건 다시 하기'로 다시 도전해요."},
+        {"when": "no_test", "text": "후보는 녹말·베이킹소다·소금·철 가루. 식초와 만나 거품을 내는 건 어떤 가루일까?"},
+        {"when": "no_required_test", "text": "결정적인 시험을 다시 떠올려 봐 — 베이킹소다는 산과 만나면 거품을 내!"},
+        {"when": "has_test_no_combo", "text": "시약장 색표의 초록은 무슨 성질이었지? 현장의 초록 액체와 견줘 봐. (노트북에서 색표 + 비커 C 조합)"},
+        {"when": "has_combo_no_contradiction", "text": "서연은 가루와 초록 액체를 뭐라고 했지? 서연에게 증거를 골라 '증거 제시'."},
+        {"when": "has_contradiction", "text": "시험으로 밝힌 사실, 조합한 사실, 잡아낸 모순 — 하나씩 골라 지목해."}
+      ]
+    },
+    {
+      "id": "case-2",
+      "title": "뜨는 달걀과 사라진 소금물",
+      "subtitle": "밀도 — 뜨고 가라앉음 · 무게 · 층",
+      "summary": "냉장고의 진한 소금물 500mL가 사라졌다. 무표시 병 A·B·C 중 어디에 숨었을까?",
+      "tests_limit": 3,
+      "optimal_tests": 2,
+      "brief_dialogue_id": "c2_brief",
+      "locations": [
+        {
+          "id": "bench",
+          "name": "실험대",
+          "bg": "bench_density",
+          "hotspots": [
+            {"id": "h2_bottle_a", "name": "병 A (연한 노란 액체)", "pos": [296, 336], "gives": "e2_bottle_a", "text": "연한 노란 액체가 반쯤 들어 있어요. 기름 같기도…?", "accent": "#ffe08a"},
+            {"id": "h2_bottle_bc", "name": "병 B·C (맑은 액체)", "pos": [520, 336], "gives": "e2_bottle_bc", "text": "둘 다 맑고 무색인 액체예요. 겉보기로는 구분이 안 돼요.", "accent": "#bfe9ff"},
+            {"id": "h2_empty_bottle", "name": "빈 소금물 병", "pos": [760, 240], "gives": "", "text": "라벨: 진한 소금물 500mL. 안이 비어 있어요.", "accent": "#ffcf5c"},
+            {"id": "h2_bead_box", "name": "플라스틱 구슬 통", "pos": [700, 420], "gives": "e2_bead_box", "text": "작고 가벼운 플라스틱 구슬. 밀도는 0.95라고 적혀 있어요.", "accent": "#ffcf5c"},
+            {"id": "h2_egg_tray", "name": "달걀 판", "pos": [404, 444], "gives": "e2_egg_tray", "text": "싱싱한 달걀. 밀도는 1.03 정도예요.", "accent": "#fff4d6"}
+          ]
+        },
+        {
+          "id": "corridor",
+          "name": "복도 게시판",
+          "bg": "corridor",
+          "hotspots": [
+            {"id": "h2_roster", "name": "과학 도우미 명단", "pos": [272, 248], "gives": "e2_roster", "text": "민준—소금물 담당 / 서연—달걀 담당 / 도윤—식용유 담당.", "accent": "#7ef0c0"},
+            {"id": "h2_density", "name": "밀도 표", "pos": [540, 248], "gives": "e2_density_table", "text": "식용유 0.92 · 물 1.0 · 달걀 1.03 · 플라스틱 구슬 0.95 · 진한 소금물 1.2.", "accent": "#ffcf5c"},
+            {"id": "h2_cctv", "name": "출입 기록 메모", "pos": [790, 256], "gives": "", "text": "17:20 이후 과학실 출입 기록이 없어요 — 안에 있던 세 명 중 하나예요.", "accent": "#bfe9ff"}
+          ]
+        }
+      ],
+      "evidence": [
+        {"id": "e2_bottle_a", "title": "병 A — 연한 노란 액체", "kind": "observation", "icon": "drop",
+         "body_md": "병 A에는 **연한 노란 액체**가 들어 있어요.\n\n물과 섞이지 않는 기름 같아요.", "hint": "실험대의 병 A를 조사하면 얻어요."},
+        {"id": "e2_bottle_bc", "title": "병 B·C — 맑은 액체", "kind": "observation", "icon": "drop",
+         "body_md": "병 B와 C에는 **맑고 무색인 액체**가 들어 있어요.\n\n겉보기로는 구분할 수 없어요.", "hint": "실험대의 병 B·C를 조사하면 얻어요."},
+        {"id": "e2_bead_box", "title": "플라스틱 구슬 통", "kind": "observation", "icon": "list",
+         "body_md": "작은 플라스틱 구슬.\n\n**밀도 0.95**.", "hint": "실험대의 구슬 통을 조사하면 얻어요."},
+        {"id": "e2_egg_tray", "title": "달걀 판", "kind": "observation", "icon": "list",
+         "body_md": "싱싱한 달걀.\n\n**밀도는 1.03** 정도예요.", "hint": "실험대의 달걀 판을 조사하면 얻어요."},
+        {"id": "e2_roster", "title": "과학 도우미 명단", "kind": "observation", "icon": "list",
+         "body_md": "방과 후 과학실 정리 담당\n\n- **민준**: 소금물 담당\n- **서연**: 달걀 담당\n- **도윤**: 식용유 담당", "hint": "복도 게시판의 명단을 조사하면 얻어요."},
+        {"id": "e2_density_table", "title": "밀도 표", "kind": "rule", "icon": "chart",
+         "body_md": "# 밀도 표\n\n- 식용유: **0.92**\n- 플라스틱 구슬: **0.95**\n- 물: **1.0**\n- 달걀: **1.03**\n- 진한 소금물: **1.2**\n\n→ 액체보다 밀도가 큰 물체는 가라앉고, 작으면 뜹니다.", "hint": "복도 게시판의 밀도 표를 조사하면 얻어요."},
+        {"id": "e2_bead_result", "title": "플라스틱 구슬 시험 결과", "kind": "test", "icon": "flask",
+         "body_md": "플라스틱 구슬(0.95)을 넣자\n\n- **병 A**: 가라앉음\n- **병 B·C**: 뜸\n\n→ 구슬보다 밀도가 작은 병 A는 **식용유(0.92)**!", "hint": "플라스틱 구슬 넣기 시험으로 얻어요."},
+        {"id": "e2_egg_result", "title": "달걀 시험 결과", "kind": "test", "icon": "flask",
+         "body_md": "달걀(1.03)을 넣자\n\n- **병 A·B**: 가라앉음\n- **병 C**: 뜸!\n\n→ 달걀보다 밀도가 큰 병 C는 **진한 소금물(1.2)**!", "hint": "달걀 띄우기 시험으로 얻어요."},
+        {"id": "e2_place_c", "title": "세 병의 정체", "kind": "combination", "icon": "puzzle",
+         "body_md": "밀도 표와 구슬 시험 결과를 대조!\n\n- 병 A = **식용유(0.92)**\n- 병 B = **물(1.0)**\n- 병 C = **진한 소금물(1.2)**", "hint": "밀도 표와 플라스틱 구슬 시험 결과를 조합하면 얻어요."},
+        {"id": "e2_contradiction", "title": "민준의 모순", "kind": "contradiction", "icon": "bolt",
+         "body_md": "민준: C병은 그냥 물 같다고 했지?\n\n그런데 달걀(1.03)이 C에서 **떴어요**! C는 달걀보다 진한 **진한 소금물(1.2)**.\n\n소금물 담당이 C가 소금물인 걸 몰랐다고?", "hint": "민준에게 달걀 시험 결과를 제시하면 얻어요."}
+      ],
+      "tests": {
+        "target_name": "무표시 병 A·B·C",
+        "options": [
+          {"id": "bead", "name": "플라스틱 구슬 넣기", "icon": "drop", "fx": "bead", "unlocks": "e2_bead_result",
+           "result_md": "구슬이 **A에서 가라앉고 B·C에서 떴어요**! 구슬(0.95)보다 밀도가 작은 A는 **식용유(0.92)**예요."},
+          {"id": "egg", "name": "달걀 띄우기", "icon": "bubble", "fx": "egg", "unlocks": "e2_egg_result",
+           "result_md": "달걀이 **A·B에서 가라앉고 C에서 떴어요**! C는 달걀(1.03)보다 진한 **진한 소금물(1.2)**!"},
+          {"id": "weight", "name": "같은 부피 무게 달기", "icon": "magnet", "fx": "weight", "unlocks": null,
+           "result_md": "같은 부피에서 무게는 **A < B < C**. A가 가장 가볍고 C가 가장 무거워요."},
+          {"id": "layer", "name": "물과 섞어 보기", "icon": "drop", "fx": "layer", "unlocks": null,
+           "result_md": "A만 물과 섞이지 않고 둥둥 떠서 층이 생겼어요 — A는 **식용유**예요."}
+        ]
+      },
+      "combinations": [
+        {"a": "e2_density_table", "b": "e2_bead_result", "result": "e2_place_c", "fx": "spark"}
+      ],
+      "contradictions": [
+        {"suspect": "minjun", "evidence": "e2_egg_result", "requires_flags": [], "sets_flags": [], "unlock_evidence": "e2_contradiction", "objection": true, "dialogue_id": "c2_minjun_objection"}
+      ],
+      "suspects": [
+        {"id": "minjun", "name": "민준", "role": "소금물 담당", "dialogue_id": "c2_minjun", "default_dialogue_id": "c2_minjun_default"},
+        {"id": "seoyeon", "name": "서연", "role": "달걀 담당", "dialogue_id": "c2_seoyeon", "default_dialogue_id": "c2_seoyeon_default"},
+        {"id": "doyoon", "name": "도윤", "role": "식용유 담당", "dialogue_id": "c2_doyoon", "default_dialogue_id": "c2_doyoon_default"}
+      ],
+      "accusation": {
+        "culprits": ["minjun", "seoyeon", "doyoon"],
+        "places": [
+          {"id": "bottle-a", "name": "병 A (연한 노란 액체)"},
+          {"id": "bottle-b", "name": "병 B (맑은 액체)"},
+          {"id": "bottle-c", "name": "병 C (맑은 액체)"}
+        ],
+        "required_evidence": ["e2_egg_result", "e2_place_c", "e2_contradiction"],
+        "evidence_slots": 3,
+        "answer": {"culprit": "minjun", "place": "bottle-c"},
+        "wrong_messages": {
+          "culprit": "범인이 달라요 — C병이 진한 소금물인 걸 모른 척한 사람이 있어요.",
+          "place": "숨긴 곳이 달라요 — 달걀이 뜬 병은 어디였나요? 밀도 표를 다시 대조해 보세요.",
+          "evidence": "증거 3장이 사건을 빈틈없이 설명하지 못해요 — 시험으로 밝힌 사실 · 조합한 사실 · 잡아낸 모순을 하나씩 골라 보세요."
+        },
+        "ending_dialogue_id": "c2_ending"
+      },
+      "hints": [
+        {"when": "tests_exhausted", "text": "시험을 다 썼어요. 결정적 증거를 얻지 못했다면 '사건 다시 하기'로 다시 도전해요."},
+        {"when": "no_test", "text": "후보는 식용유(0.92)·물(1.0)·진한 소금물(1.2). 구슬(0.95)을 넣으면 어느 병에서 뜰까?"},
+        {"when": "no_required_test", "text": "달걀(1.03)보다 진한 액체에서 달걀은 뜬단다. 세 병에 달걀을 띄워 봐!"},
+        {"when": "has_test_no_combo", "text": "밀도 표와 **플라스틱 구슬 시험 결과**를 노트북에서 조합해 봐. 구슬 시험이 아직 없다면 시험 패널에서!"},
+        {"when": "has_combo_no_contradiction", "text": "민준은 C병이 '그냥 물 같다'고 했지? C병에서 달걀이 뜬 증거를 민준에게 제시해 봐."},
+        {"when": "has_contradiction", "text": "시험으로 밝힌 사실, 조합한 사실, 잡아낸 모순 — 하나씩 골라 지목해."}
+      ]
+    },
+    {
+      "id": "case-3",
+      "title": "색이 변한 세 병",
+      "subtitle": "산·염기 — 지시약 색 · 리트머스 · 거품",
+      "summary": "세 병 A·B·C가 빨강·보라·초록으로 변했다. 레몬 원액이 든 병을 노린 범인은 누구?",
+      "tests_limit": 3,
+      "optimal_tests": 2,
+      "brief_dialogue_id": "c3_brief",
+      "locations": [
+        {
+          "id": "bench",
+          "name": "실험대",
+          "bg": "bench_acid",
+          "hotspots": [
+            {"id": "h3_bottle_a", "name": "병 A (빨간 액체)", "pos": [296, 336], "gives": "e3_bottle_a", "text": "지시약 때문에 빨갛게 변했어요. 산성일까요?", "accent": "#e05252"},
+            {"id": "h3_bottle_b", "name": "병 B (보라 액체)", "pos": [496, 336], "gives": "e3_bottle_b", "text": "보랏빛 액체. 중성에서 나오는 색이에요.", "accent": "#b7a4ff"},
+            {"id": "h3_bottle_c", "name": "병 C (초록 액체)", "pos": [696, 336], "gives": "e3_bottle_c", "text": "초록빛 액체. 염기성에서 나오는 색이에요.", "accent": "#2fa866"},
+            {"id": "h3_color_chart", "name": "지시약 색표", "pos": [846, 204], "gives": "e3_color_chart", "text": "산성 빨강 · 중성 보라 · 염기성 초록.", "accent": "#ffcf5c"}
+          ]
+        },
+        {
+          "id": "cabinet",
+          "name": "시약장",
+          "bg": "cabinet_acid",
+          "hotspots": [
+            {"id": "h3_inventory", "name": "시약 목록표", "pos": [228, 260], "gives": "e3_inventory", "text": "레몬 원액·증류수·베이킹소다 물이 세 병에 하나씩 들어 있어요.", "accent": "#fff4d6"},
+            {"id": "h3_litmus", "name": "리트머스 표", "pos": [476, 232], "gives": "e3_litmus_chart", "text": "리트머스 종이: 산성 빨강 · 염기성 파랑 (중성은 변화 없음).", "accent": "#bfe9ff"},
+            {"id": "h3_roster", "name": "과학 도우미 명단", "pos": [712, 228], "gives": "e3_roster", "text": "도윤—레몬 원액 담당 / 민준—베이킹소다 물 담당 / 서연—증류수 담당.", "accent": "#7ef0c0"},
+            {"id": "h3_cctv", "name": "출입 기록 메모", "pos": [806, 412], "gives": "", "text": "17:20 이후 출입 기록이 없어요 — 안에 있던 세 명 중 하나예요.", "accent": "#bfe9ff"}
+          ]
+        }
+      ],
+      "evidence": [
+        {"id": "e3_bottle_a", "title": "병 A — 빨간 액체", "kind": "observation", "icon": "drop",
+         "body_md": "병 A는 **빨간색**으로 변했어요.\n\n루비 지시약은 **산성**에서 빨강!", "hint": "실험대의 병 A를 조사하면 얻어요."},
+        {"id": "e3_bottle_b", "title": "병 B — 보라 액체", "kind": "observation", "icon": "drop",
+         "body_md": "병 B는 **보라색**이에요.\n\n루비 지시약은 **중성**에서 보라!", "hint": "실험대의 병 B를 조사하면 얻어요."},
+        {"id": "e3_bottle_c", "title": "병 C — 초록 액체", "kind": "observation", "icon": "drop",
+         "body_md": "병 C는 **초록색**이에요.\n\n루비 지시약은 **염기성**에서 초록!", "hint": "실험대의 병 C를 조사하면 얻어요."},
+        {"id": "e3_color_chart", "title": "루비 지시약 색표", "kind": "rule", "icon": "chart",
+         "body_md": "# 루비 지시약 색표\n\n- **산성**: 빨강\n- **중성**: 보라\n- **염기성**: 초록", "hint": "실험대의 색표를 조사하면 얻어요."},
+        {"id": "e3_inventory", "title": "시약 목록표", "kind": "observation", "icon": "list",
+         "body_md": "세 병에 하나씩 들어 있는 액체\n\n- **레몬 원액** (산성)\n- **증류수** (중성)\n- **베이킹소다 물** (염기성)", "hint": "시약장의 시약 목록표를 조사하면 얻어요."},
+        {"id": "e3_litmus_chart", "title": "리트머스 표", "kind": "rule", "icon": "chart",
+         "body_md": "# 리트머스 종이\n\n- **산성**: 빨강\n- **염기성**: 파랑\n- **중성**: 변화 없음", "hint": "시약장의 리트머스 표를 조사하면 얻어요."},
+        {"id": "e3_roster", "title": "과학 도우미 명단", "kind": "observation", "icon": "list",
+         "body_md": "방과 후 과학실 정리 담당\n\n- **도윤**: 레몬 원액 담당\n- **민준**: 베이킹소다 물 담당\n- **서연**: 증류수 담당", "hint": "시약장의 명단을 조사하면 얻어요."},
+        {"id": "e3_litmus_result", "title": "리트머스 시험 결과", "kind": "test", "icon": "flask",
+         "body_md": "리트머스 종이를 적신 결과\n\n- **병 A**: 빨강 → 산성\n- **병 B**: 변화 없음 → 중성\n- **병 C**: 파랑 → 염기성\n\n→ A는 **레몬 원액**, B는 증류수, C는 베이킹소다 물!", "hint": "리트머스 종이 시험으로 얻어요."},
+        {"id": "e3_identified", "title": "빨간 병의 정체", "kind": "combination", "icon": "puzzle",
+         "body_md": "색표와 병 A를 대조!\n\n- 병 A 빨강 = 산성 = **레몬 원액**\n- 병 B 보라 = 중성 = **증류수**\n- 병 C 초록 = 염기성 = **베이킹소다 물**", "hint": "색표와 병 A를 노트북에서 조합하면 얻어요."},
+        {"id": "e3_contradiction", "title": "도윤의 모순", "kind": "contradiction", "icon": "bolt",
+         "body_md": "도윤: 레몬 원액은 초록색 병에 있었다고 했지?\n\n레몬 원액은 **산성**이라 지시약이 **빨강**으로 변해야 해요. 초록 병은 **베이킹소다 물**!\n\n→ 레몬 원액이 든 병은 **병 A**!", "hint": "도윤에게 빨간 병의 정체를 제시하면 얻어요."}
+      ],
+      "tests": {
+        "target_name": "색이 변한 세 병 A·B·C",
+        "options": [
+          {"id": "litmus", "name": "리트머스 종이", "icon": "drop", "fx": "litmus", "unlocks": "e3_litmus_result",
+           "result_md": "리트머스 종이: **A 빨강(산성) · B 변화 없음(중성) · C 파랑(염기성)**! 세 병의 성질이 한 번에 드러났어요."},
+          {"id": "vinegar", "name": "식초 넣기", "icon": "bubble", "fx": "fizz", "unlocks": null,
+           "result_md": "**C에서만 거품이 부글부글**! 베이킹소다 물은 산과 만나 거품을 내요 — C는 염기성, 나머지는 아직 모르겠어요."},
+          {"id": "baking", "name": "베이킹소다 넣기", "icon": "bubble", "fx": "fizz", "unlocks": null,
+           "result_md": "**A에서만 거품이 부글부글**! 베이킹소다는 산과 만나 거품을 내요 — A는 산성!"},
+          {"id": "indicator", "name": "지시약 색 대조", "icon": "drop", "fx": "color", "unlocks": null,
+           "result_md": "색표와 대조: **A 빨강 = 산성 · B 보라 = 중성 · C 초록 = 염기성**. 세 병의 성질이 색으로 보여요."}
+        ]
+      },
+      "combinations": [
+        {"a": "e3_color_chart", "b": "e3_bottle_a", "result": "e3_identified", "fx": "spark"}
+      ],
+      "contradictions": [
+        {"suspect": "doyoon", "evidence": "e3_identified", "requires_flags": [], "sets_flags": [], "unlock_evidence": "e3_contradiction", "objection": true, "dialogue_id": "c3_doyoon_objection"}
+      ],
+      "suspects": [
+        {"id": "minjun", "name": "민준", "role": "베이킹소다 물 담당", "dialogue_id": "c3_minjun", "default_dialogue_id": "c3_minjun_default"},
+        {"id": "seoyeon", "name": "서연", "role": "증류수 담당", "dialogue_id": "c3_seoyeon", "default_dialogue_id": "c3_seoyeon_default"},
+        {"id": "doyoon", "name": "도윤", "role": "레몬 원액 담당", "dialogue_id": "c3_doyoon", "default_dialogue_id": "c3_doyoon_default"}
+      ],
+      "accusation": {
+        "culprits": ["minjun", "seoyeon", "doyoon"],
+        "places": [
+          {"id": "bottle-a", "name": "병 A (빨간 병)"},
+          {"id": "bottle-b", "name": "병 B (보라 병)"},
+          {"id": "bottle-c", "name": "병 C (초록 병)"}
+        ],
+        "required_evidence": ["e3_litmus_result", "e3_identified", "e3_contradiction"],
+        "evidence_slots": 3,
+        "answer": {"culprit": "doyoon", "place": "bottle-a"},
+        "wrong_messages": {
+          "culprit": "범인이 달라요 — 레몬 원액 병을 노린 사람은 담당 물질을 잘 아는 사람이에요.",
+          "place": "숨긴 곳이 달라요 — 레몬 원액은 산성! 산성에서 루비 지시약은 무슨 색이었지?",
+          "evidence": "증거 3장이 사건을 빈틈없이 설명하지 못해요 — 시험으로 밝힌 사실 · 조합한 사실 · 잡아낸 모순을 하나씩 골라 보세요."
+        },
+        "ending_dialogue_id": "c3_ending"
+      },
+      "hints": [
+        {"when": "tests_exhausted", "text": "시험을 다 썼어요. 결정적 증거를 얻지 못했다면 '사건 다시 하기'로 다시 도전해요."},
+        {"when": "no_test", "text": "산은 빨강, 염기는 파랑, 중성은 변화 없음! 세 병을 한 번에 가르는 시험은 뭘까?"},
+        {"when": "no_required_test", "text": "리트머스 종이로 세 병을 한 번에 가려 봐 — 산은 빨강, 염기는 파랑, 중성은 변화 없음!"},
+        {"when": "has_test_no_combo", "text": "색표와 빨간 병(A)을 노트북에서 조합해 봐. 빨간색이 산성이라는 힌트야."},
+        {"when": "has_combo_no_contradiction", "text": "도윤은 레몬 원액이 초록 병에 있었다고 했지? 빨간 병의 정체를 도윤에게 제시해 봐."},
+        {"when": "has_contradiction", "text": "시험으로 밝힌 사실, 조합한 사실, 잡아낸 모순 — 하나씩 골라 지목해."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EvidenceDef" load_steps=2 format=3 uid="uid://rffalstjs4bb3"]
+
+[ext_resource type="Script" uid="uid://cbct5v6p4bm1d" path="res://scripts/evidence_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "e3_identified"
+title = "빨간 병의 정체"
+kind = "combination"
+icon = "puzzle"
+body_md = "색표와 병 A를 대조!\n\n- 병 A 빨강 = 산성 = **레몬 원액**\n- 병 B 보라 = 중성 = **증류수**\n- 병 C 초록 = 염기성 = **베이킹소다 물**"
+hint = "색표와 병 A를 노트북에서 조합하면 얻어요."

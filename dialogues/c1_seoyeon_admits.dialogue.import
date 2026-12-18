@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bvsl40vk2nmyd"
+path="res://.godot/imported/c1_seoyeon_admits.dialogue-e87f2503a4ef52dc3551c93f08245d9b.tres"
+
+[deps]
+
+source_file="res://dialogues/c1_seoyeon_admits.dialogue"
+dest_files=["res://.godot/imported/c1_seoyeon_admits.dialogue-e87f2503a4ef52dc3551c93f08245d9b.tres"]
+
+[params]
+
+defaults=true

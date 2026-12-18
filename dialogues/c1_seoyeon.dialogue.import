@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cxxo3hm7qy0u1"
+path="res://.godot/imported/c1_seoyeon.dialogue-50ac4b0d9d881ff141849ad12a0ed055.tres"
+
+[deps]
+
+source_file="res://dialogues/c1_seoyeon.dialogue"
+dest_files=["res://.godot/imported/c1_seoyeon.dialogue-50ac4b0d9d881ff141849ad12a0ed055.tres"]
+
+[params]
+
+defaults=true

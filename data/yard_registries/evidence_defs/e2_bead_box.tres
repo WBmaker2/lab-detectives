@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EvidenceDef" load_steps=2 format=3 uid="uid://6j51dlqdl377e"]
+
+[ext_resource type="Script" uid="uid://cbct5v6p4bm1d" path="res://scripts/evidence_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "e2_bead_box"
+title = "플라스틱 구슬 통"
+kind = "observation"
+icon = "list"
+body_md = "작은 플라스틱 구슬.\n\n**밀도 0.95**."
+hint = "실험대의 구슬 통을 조사하면 얻어요."

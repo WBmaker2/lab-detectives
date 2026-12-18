@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EvidenceDef" load_steps=2 format=3 uid="uid://g3uhjmqqhges0"]
+
+[ext_resource type="Script" uid="uid://cbct5v6p4bm1d" path="res://scripts/evidence_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "e3_bottle_b"
+title = "병 B — 보라 액체"
+kind = "observation"
+icon = "drop"
+body_md = "병 B는 **보라색**이에요.\n\n루비 지시약은 **중성**에서 보라!"
+hint = "실험대의 병 B를 조사하면 얻어요."

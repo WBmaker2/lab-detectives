@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EvidenceDef" load_steps=2 format=3 uid="uid://qdgolk44av0a3"]
+
+[ext_resource type="Script" uid="uid://cbct5v6p4bm1d" path="res://scripts/evidence_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "e_powder_baking"
+title = "현장 가루 = 베이킹소다"
+kind = "test"
+icon = "flask"
+body_md = "현장의 흰 가루에 식초를 넣자 **거품이 부글부글**!\n\n베이킹소다는 산과 만나 **이산화탄소** 거품을 내요.\n\n→ 현장 가루는 **베이킹소다**!"
+hint = "현장 가루에 식초 넣기 시험을 하면 얻어요."

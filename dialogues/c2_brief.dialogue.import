@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cykuaq2df21g"
+path="res://.godot/imported/c2_brief.dialogue-22719ea5a591b2add730a5ebcab4b93d.tres"
+
+[deps]
+
+source_file="res://dialogues/c2_brief.dialogue"
+dest_files=["res://.godot/imported/c2_brief.dialogue-22719ea5a591b2add730a5ebcab4b93d.tres"]
+
+[params]
+
+defaults=true

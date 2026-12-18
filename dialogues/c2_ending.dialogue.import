@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dmjr3ukohmece"
+path="res://.godot/imported/c2_ending.dialogue-ff1271821a3576c3e8b8f985b7fc97c4.tres"
+
+[deps]
+
+source_file="res://dialogues/c2_ending.dialogue"
+dest_files=["res://.godot/imported/c2_ending.dialogue-ff1271821a3576c3e8b8f985b7fc97c4.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://fx7qjfh2mknk"
+path="res://.godot/imported/c2_minjun_objection.dialogue-679ea47509ea25f6aa9ea2b3ff7d7f70.tres"
+
+[deps]
+
+source_file="res://dialogues/c2_minjun_objection.dialogue"
+dest_files=["res://.godot/imported/c2_minjun_objection.dialogue-679ea47509ea25f6aa9ea2b3ff7d7f70.tres"]
+
+[params]
+
+defaults=true

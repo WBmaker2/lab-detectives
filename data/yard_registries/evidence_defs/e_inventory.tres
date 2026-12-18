@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EvidenceDef" load_steps=2 format=3 uid="uid://mimj6655abt50"]
+
+[ext_resource type="Script" uid="uid://cbct5v6p4bm1d" path="res://scripts/evidence_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "e_inventory"
+title = "시약 목록표"
+kind = "observation"
+icon = "list"
+body_md = "과학실에 보관된 물질\n\n- 가루: **녹말 · 베이킹소다 · 소금 · 철 가루**\n- 용액: 증류수 · 식초 · 레몬즙"
+hint = "시약장의 시약 목록표를 조사하면 얻어요."

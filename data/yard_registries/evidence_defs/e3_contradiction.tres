@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EvidenceDef" load_steps=2 format=3 uid="uid://3nseq0b73svh2"]
+
+[ext_resource type="Script" uid="uid://cbct5v6p4bm1d" path="res://scripts/evidence_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "e3_contradiction"
+title = "도윤의 모순"
+kind = "contradiction"
+icon = "bolt"
+body_md = "도윤: 레몬 원액은 초록색 병에 있었다고 했지?\n\n레몬 원액은 **산성**이라 지시약이 **빨강**으로 변해야 해요. 초록 병은 **베이킹소다 물**!\n\n→ 레몬 원액이 든 병은 **병 A**!"
+hint = "도윤에게 빨간 병의 정체를 제시하면 얻어요."

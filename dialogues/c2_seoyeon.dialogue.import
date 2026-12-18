@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bq6ontomfoty0"
+path="res://.godot/imported/c2_seoyeon.dialogue-d0da028f2352357df027c8b46b3704f2.tres"
+
+[deps]
+
+source_file="res://dialogues/c2_seoyeon.dialogue"
+dest_files=["res://.godot/imported/c2_seoyeon.dialogue-d0da028f2352357df027c8b46b3704f2.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,6 @@
+.godot/
+build/
+*.tmp
+.DS_Store
+_editor.log
+_editor_pid

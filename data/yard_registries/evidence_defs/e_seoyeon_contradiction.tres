@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EvidenceDef" load_steps=2 format=3 uid="uid://hbqa9r13tb8ma"]
+
+[ext_resource type="Script" uid="uid://cbct5v6p4bm1d" path="res://scripts/evidence_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "e_seoyeon_contradiction"
+title = "서연의 모순"
+kind = "contradiction"
+icon = "bolt"
+body_md = "서연: 쿠키 만들 때 쓴 베이킹소다라고 인정했지?\n\n그런데 초록 액체는 **루비 지시약 + 베이킹소다 물**!\n\n베이킹소다를 만졌다면서 초록 액체가 루비 지시약인 줄 몰랐다고?"
+hint = "서연에게 가루 증거 → 초록 증거 순서로 제시하면 얻어요."

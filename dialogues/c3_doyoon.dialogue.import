@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dybwehjg7doep"
+path="res://.godot/imported/c3_doyoon.dialogue-32b7ad65dee6c2b875abd07894f1dba3.tres"
+
+[deps]
+
+source_file="res://dialogues/c3_doyoon.dialogue"
+dest_files=["res://.godot/imported/c3_doyoon.dialogue-32b7ad65dee6c2b875abd07894f1dba3.tres"]
+
+[params]
+
+defaults=true

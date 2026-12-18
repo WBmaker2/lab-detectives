@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cfjvlyvx0ungu"
+path="res://.godot/imported/c3_minjun_default.dialogue-1380b3b80ee8f783acf8b9dee78286c8.tres"
+
+[deps]
+
+source_file="res://dialogues/c3_minjun_default.dialogue"
+dest_files=["res://.godot/imported/c3_minjun_default.dialogue-1380b3b80ee8f783acf8b9dee78286c8.tres"]
+
+[params]
+
+defaults=true

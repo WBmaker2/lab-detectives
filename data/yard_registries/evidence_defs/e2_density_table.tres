@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EvidenceDef" load_steps=2 format=3 uid="uid://qu63s1t13elc8"]
+
+[ext_resource type="Script" uid="uid://cbct5v6p4bm1d" path="res://scripts/evidence_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "e2_density_table"
+title = "밀도 표"
+kind = "rule"
+icon = "chart"
+body_md = "# 밀도 표\n\n- 식용유: **0.92**\n- 플라스틱 구슬: **0.95**\n- 물: **1.0**\n- 달걀: **1.03**\n- 진한 소금물: **1.2**\n\n→ 액체보다 밀도가 큰 물체는 가라앉고, 작으면 뜹니다."
+hint = "복도 게시판의 밀도 표를 조사하면 얻어요."

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EvidenceDef" load_steps=2 format=3 uid="uid://uma0mjj59vam5"]
+
+[ext_resource type="Script" uid="uid://cbct5v6p4bm1d" path="res://scripts/evidence_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "e2_bead_result"
+title = "플라스틱 구슬 시험 결과"
+kind = "test"
+icon = "flask"
+body_md = "플라스틱 구슬(0.95)을 넣자\n\n- **병 A**: 가라앉음\n- **병 B·C**: 뜸\n\n→ 구슬보다 밀도가 작은 병 A는 **식용유(0.92)**!"
+hint = "플라스틱 구슬 넣기 시험으로 얻어요."

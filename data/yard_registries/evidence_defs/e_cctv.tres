@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EvidenceDef" load_steps=2 format=3 uid="uid://ds5q2be251vu6"]
+
+[ext_resource type="Script" uid="uid://cbct5v6p4bm1d" path="res://scripts/evidence_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "e_cctv"
+title = "출입 기록 메모"
+kind = "observation"
+icon = "list"
+body_md = "금요일 **17:20 이후** 과학실 출입 기록이 없어요.\n\n문은 안에서 잠겨 있었어요 — 범인은 안에 있던 세 명 중 하나!"
+hint = "복도 게시판의 출입 기록을 조사하면 얻어요."

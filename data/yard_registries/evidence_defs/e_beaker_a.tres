@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EvidenceDef" load_steps=2 format=3 uid="uid://8ao9qiaiaeet0"]
+
+[ext_resource type="Script" uid="uid://cbct5v6p4bm1d" path="res://scripts/evidence_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "e_beaker_a"
+title = "비커 A — 시큼한 액체"
+kind = "observation"
+icon = "drop"
+body_md = "맑고 무색인 액체.\n\n냄새를 맡아 보니 살짝 **시큼해요**. 식초 같기도 한데…?"
+hint = "실험대의 비커 A를 조사하면 얻어요."

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EvidenceDef" load_steps=2 format=3 uid="uid://3399eg1a9rms5"]
+
+[ext_resource type="Script" uid="uid://cbct5v6p4bm1d" path="res://scripts/evidence_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "e3_litmus_chart"
+title = "리트머스 표"
+kind = "rule"
+icon = "chart"
+body_md = "# 리트머스 종이\n\n- **산성**: 빨강\n- **염기성**: 파랑\n- **중성**: 변화 없음"
+hint = "시약장의 리트머스 표를 조사하면 얻어요."
