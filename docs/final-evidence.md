@@ -98,5 +98,5 @@
 
 - **실제 학생 3~5명 플레이테스트**([playtest-script.md](playtest-script.md) 절차, 조용한 관찰) — 미실시. 사건 1 난이도·시험 3회 제한의 체감·문구 길이 확인 필요.
 - **사람의 손으로 3사건 완주·소리 청취·태블릿 터치 실기기 확인** — 미실시(브라우저 자동화·단위 테스트로 대체 검증).
-- **GitHub Pages 배포** — 미실시(원격 저장소 미설정). `tools/deploy_pages.sh` 준비됨. 배포 시 `README.md`·`data/updates.json`에 URL 추가.
+- **GitHub Pages 배포** — 완료(2026-12-18): **https://wbmaker2.github.io/lab-detectives/** (GitHub: https://github.com/WBmaker2/lab-detectives, `main` 소스 / `gh-pages` 웹 빌드). `tools/deploy_pages.sh`로 빌드·게시 후 배포 URL에서 타이틀→사건 선택→사건 1 브리핑을 ego-browser로 확인했다.
 - 추가 아이디어(범위 밖): 오늘의 실험실(변형 사건), 고대비 테마 시각 점검 심화.

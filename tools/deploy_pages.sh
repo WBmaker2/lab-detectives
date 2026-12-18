@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # (선택) 웹 빌드를 만들어 이 저장소의 gh-pages 브랜치로 배포한다.
 # 사용 전에 GitHub에 저장소를 만들고 `git remote add origin <URL>`을 설정해야 한다.
-# (아직 배포하지 않았습니다 — docs/final-evidence.md 참고)
+# 배포 주소: https://wbmaker2.github.io/lab-detectives/ (2026-12-18 배포 완료 — docs/final-evidence.md 참고)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

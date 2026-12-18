@@ -232,6 +232,6 @@ tools/build_web.py, tests/, dialogues/ 패턴을 재사용할 수 있어.
 | Phase 3 콘텐츠 완성·도감·해금·힌트 | ☑ 완료 (사건 2·3, `docs/phase3-gate.md`) |
 | Phase 4 손맛·프레젠테이션 | ☑ 완료 (`feel.gd`·코드 벡터 아트·오디오·Phantom Camera·MarkdownLabel·모순 연출) |
 | Phase 5 프레임·접근성·설정 | ☑ 완료 (설정·일시정지·세로 안내·크레딧·업데이트 내역, 실제 학생/태블릿 확인은 남음) |
-| Phase 6 웹 빌드·QA·플레이테스트 | ◐ 웹 빌드·브라우저 QA 완료(`docs/final-evidence.md`), 실제 학생 플레이테스트·배포는 미실시 |
+| Phase 6 웹 빌드·QA·플레이테스트 | ◐ 웹 빌드·브라우저 QA·배포 완료(https://wbmaker2.github.io/lab-detectives/, `docs/final-evidence.md`), 실제 학생 플레이테스트는 미실시 |
 
 > 각 Phase를 마칠 때마다 이 표를 갱신하고 `docs/UPDATELOG.md`·`CHANGELOG.md`에 기록합니다.

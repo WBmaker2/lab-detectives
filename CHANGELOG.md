@@ -8,6 +8,7 @@
 - **데이터:** `data/cases.json`(사건 3개·증거 32장·시험 12종·조합 3·모순 4·힌트), `dialogues/*.dialogue` 28개, `data/updates.json`, `data/yard_registries/`(YARD 미러 32개).
 - **코드:** `scripts/`(CaseDB·CaseRules·CaseFlow·CaseStateChart·SaveGame·Feel·StageView·StageArt·Lupe·SuspectView·EvidenceCard·TestPanel·InterrogatePanel·AccusePanel·DialogueBridge·ResultOverlay·PauseOverlay·SettingsPanel·CompendiumPanel·CreditsPanel·타이틀/사건 선택/수사 컨트롤러 등), `tests/` 5개 스위트(547개 검사), `tools/`(`build_web.py`, `gen_audio.py`, `gen_yard_registry.py`, `qa_smoke.sh`, `deploy_pages.sh`).
 - **에셋 7종:** Dialogue Manager 4.2.0, MarkdownLabel 1.4.0, Phantom Camera 0.12.1.1, Fancy StyleBoxes 1.3.5, ForgeJSONGD 5.1.2, YARD 1.4.0-dev(미러·개발 도구), Godot State Charts 0.22.5 + 선행 프로젝트 재사용 에셋(Saltmire Spark·Juice, GodotX Label Up, PulseLite UI Sounds, Settings Menu Lite, Universal Transition Shader, @icons, Noto Sans KR 서브셋).
+- **배포:** GitHub 저장소 [https://github.com/WBmaker2/lab-detectives](https://github.com/WBmaker2/lab-detectives) 생성·푸시(`main`), `tools/deploy_pages.sh`로 웹 빌드를 `gh-pages`에 게시, GitHub Pages 활성화 → https://wbmaker2.github.io/lab-detectives/.
 - **오리지널 요소:** 코드 벡터 아트(무대 3종·타이틀·루페·용의자 3인·카드 배지·배너), 합성 OGG 11개(`tools/gen_audio.py`), `CREDITS.md`, `icon.svg`.
 
 ### 검증·조정
@@ -17,7 +18,7 @@
 - 사건 3은 리트머스 1회 + 색표·빨간 병 조합으로 ★★★ 가능(최적 2회 이하 조건 충족).
 
 ### 남은 일
-- 실제 학생 플레이테스트(3~5명), 사람의 손으로 3사건 완주·소리 청취·태블릿 터치 실기기 확인, GitHub Pages 배포(원격 저장소 미설정).
+- 실제 학생 플레이테스트(3~5명), 사람의 손으로 3사건 완주·소리 청취·태블릿 터치 실기기 확인.
 
 ## v0.1.0 — 2026-12-18 (설계 단계, 구현 전)
 

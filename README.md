@@ -1,7 +1,8 @@
 # 과학 수사대: 사라진 용액 (Lab Detectives)
 
 > 밤의 과학실에서 사라진 **루비 지시약**을 찾아내는 **과학 추리 어드벤처** — Godot 4.8 · GDScript · 웹(Compatibility) · 한국어
-> **현재 상태 (2026-12-18, v1.0.0):** **구현·웹 빌드·브라우저 QA 완료.** 사건 3개와 수사 데스크·시험·심문(모순 2단계·"이의 있습니다!")·지목·결과·해금·증거 도감·설정·일시정지·크레딧·업데이트 내역이 들어갔습니다. headless 자동 테스트 **547개 통과**, 웹 빌드 `build/web/`(**index.pck 1.52MB**, gzip 전체 **10.47MB**)를 ego-browser에서 사건 1~3 완주·새로고침 후 기록 유지까지 확인했습니다. 상세: [docs/final-evidence.md](docs/final-evidence.md) · [docs/phase3-gate.md](docs/phase3-gate.md) · [docs/asset-anatomy.md](docs/asset-anatomy.md). **남은 일:** 실제 학생 플레이테스트(3~5명)·사람의 손으로 소리 청취·태블릿 터치 확인·(선택) GitHub Pages 배포.
+> **현재 상태 (2026-12-18, v1.0.0):** **구현·웹 빌드·브라우저 QA 완료.** 사건 3개와 수사 데스크·시험·심문(모순 2단계·"이의 있습니다!")·지목·결과·해금·증거 도감·설정·일시정지·크레딧·업데이트 내역이 들어갔습니다. headless 자동 테스트 **547개 통과**, 웹 빌드 `build/web/`(**index.pck 1.52MB**, gzip 전체 **10.47MB**)를 ego-browser에서 사건 1~3 완주·새로고침 후 기록 유지까지 확인했습니다. 상세: [docs/final-evidence.md](docs/final-evidence.md) · [docs/phase3-gate.md](docs/phase3-gate.md) · [docs/asset-anatomy.md](docs/asset-anatomy.md). **배포:** https://wbmaker2.github.io/lab-detectives/ · **남은 일:** 실제 학생 플레이테스트(3~5명)·사람의 손으로 소리 청취·태블릿 터치 확인.
+> **배포됨:** https://wbmaker2.github.io/lab-detectives/ (GitHub: https://github.com/WBmaker2/lab-detectives · 소스 `main`, 웹 빌드 `gh-pages`)
 > **네 번째 구현 추천 앱** — 첫 번째 [분수 젬 마스터](../fraction-gems/README.md), 두 번째 [분수 마법 카드 배틀: 균형의 탑](../../opencode/fractional-spire/README.md), 세 번째 [분수 비트: 박자 속 분수](../fraction-beat/README.md)는 모두 구현·배포 완료.
 > 아이디어 출처: [교육용 웹 게임 에셋 조합 아이디어 7 — 과학 수사대: 사라진 용액](../godot-asset-store/education-web-game-ideas-2026-12-15.md) (추천 시작 순서 4번의 두 번째 후보 — 분수 비트를 세 번째로 만든 뒤 남은 후보)
 > **실행·검증 방법**은 아래 [구현 환경](#구현-환경)과 [docs/final-evidence.md](docs/final-evidence.md)를 봅니다.
@@ -219,7 +220,8 @@ lab-detectives/
 ## 알려진 한계와 다음 단계
 
 - **구현·웹 빌드·브라우저 QA 완료(v1.0.0).** 자동 테스트 547개 통과, 웹 빌드 크기 목표 달성, ego-browser에서 사건 1~3 완주·기록/설정 유지 확인.
-- **아직 하지 않은 것:** 실제 학생 3~5명 플레이테스트, 사람의 손으로 3사건 완주·소리 청취·태블릿 터치 실기기 확인, GitHub Pages 배포(원격 저장소 미설정, `tools/deploy_pages.sh` 준비됨). 소리의 음색·음량 균형은 사람이 들어 보며 최종 확인이 필요합니다.
+- **배포 완료(2026-12-18):** https://wbmaker2.github.io/lab-detectives/ — GitHub [https://github.com/WBmaker2/lab-detectives](https://github.com/WBmaker2/lab-detectives) (`main` 소스 / `gh-pages` 웹 빌드).
+- **아직 하지 않은 것:** 실제 학생 3~5명 플레이테스트, 사람의 손으로 3사건 완주·소리 청취·태블릿 터치 실기기 확인. 소리의 음색·음량 균형은 사람이 들어 보며 최종 확인이 필요합니다.
 - **설계 확인 필요 항목:** 사건 1이 한눈에 너무 쉬운지, 시험 3회 제한의 체감 난이도, 노트북 본문 가독성(글자 크기 3단계), 조합 무작위 시도 우회는 실제 플레이테스트에서 확인합니다. 사건 3은 리트머스 1회 + 색표·빨간 병 조합으로 ★★★가 가능합니다(최적 2회 이하 조건 충족).
 - **에셋 기록:** 신규 7종 모두 채택(상세 API·충돌 패치는 [docs/asset-anatomy.md](docs/asset-anatomy.md)). YARD는 편집용 미러(B안)로 사용하고 웹 빌드에서는 제외합니다.
 - 변경이 생기면 이 파일·[CHANGELOG.md](CHANGELOG.md)·[docs/UPDATELOG.md](docs/UPDATELOG.md)를 함께 갱신합니다.
